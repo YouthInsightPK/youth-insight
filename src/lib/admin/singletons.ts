@@ -1,7 +1,7 @@
 // Config for the singleton narrative blocks stored in site_content.
 // Drives the admin "Content" editors.
 
-export type SingletonFieldType = "text" | "textarea" | "list";
+export type SingletonFieldType = "text" | "textarea" | "list" | "image";
 
 export interface SingletonField {
   name: string;
@@ -42,6 +42,7 @@ export const SINGLETONS: Record<string, SingletonConfig> = {
       { name: "hero_subtitle", label: "Hero eyebrow", type: "text" },
       { name: "hero_title", label: "Hero title", type: "text" },
       { name: "hero_body", label: "Hero body", type: "textarea" },
+      { name: "hero_image", label: "Hero background image", type: "image", help: "Shown behind the hero. Wide/landscape photos work best. Leave empty for the plain gradient." },
       { name: "primary_cta_label", label: "Primary button label", type: "text" },
       { name: "primary_cta_href", label: "Primary button link", type: "text" },
       { name: "secondary_cta_label", label: "Secondary button label", type: "text" },

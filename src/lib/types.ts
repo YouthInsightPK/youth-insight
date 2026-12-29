@@ -120,6 +120,7 @@ export interface HomeContent {
   hero_title: string;
   hero_subtitle: string;
   hero_body: string;
+  hero_image: string;
   primary_cta_label: string;
   primary_cta_href: string;
   secondary_cta_label: string;

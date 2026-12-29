@@ -32,6 +32,7 @@ export const seedHome: SiteContentMap["home"] = {
   hero_subtitle: "Youth Insight",
   hero_body:
     "Youth Insight is a non-profit students' organisation in Islamabad and Rawalpindi. Through volunteerism, patriotism and leadership, we are building a generation of young social leaders who strive to reshape Pakistan.",
+  hero_image: "/brand/hero-expo.webp",
   primary_cta_label: "Join Youth Insight",
   primary_cta_href: "/join",
   secondary_cta_label: "See upcoming events",

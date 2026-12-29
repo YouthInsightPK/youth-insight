@@ -53,6 +53,23 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-accent-50">
+        {home.hero_image && (
+          <>
+            <Image
+              src={home.hero_image}
+              alt=""
+              aria-hidden
+              fill
+              priority
+              sizes="100vw"
+              className="pointer-events-none absolute inset-0 object-cover"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/92 via-white/82 to-brand-50/85"
+            />
+          </>
+        )}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-dots opacity-70" />
         <div
           aria-hidden

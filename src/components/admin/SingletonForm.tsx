@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { CheckCircle2, Save } from "lucide-react";
 import { saveSingleton, type ActionResult } from "@/app/admin/actions";
 import type { SingletonField } from "@/lib/admin/singletons";
+import { MediaUpload } from "./MediaUpload";
 
 export function SingletonForm({
   singletonKey,
@@ -44,6 +45,15 @@ export function SingletonForm({
           )}
           {f.type === "list" && (
             <textarea id={f.name} name={f.name} defaultValue={listStr(f.name)} rows={5} className="input resize-y" placeholder={f.placeholder} />
+          )}
+          {f.type === "image" && (
+            <MediaUpload
+              name={f.name}
+              defaultValue={str(f.name)}
+              kind="image"
+              folder={singletonKey}
+              placeholder={f.placeholder}
+            />
           )}
           {f.help && <p className="mt-1 text-xs text-muted">{f.help}</p>}
         </div>
