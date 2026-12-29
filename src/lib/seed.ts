@@ -24,7 +24,7 @@ export const seedSettings: SiteContentMap["settings"] = {
   footer_about:
     "Youth Insight is a non-profit students' organisation in Islamabad and Rawalpindi. Through volunteerism, patriotism and leadership, we are building a generation of young social leaders who strive to reshape Pakistan.",
   address: "Islamabad & Rawalpindi, Pakistan",
-  announcement: "Coming up: Fastabiqul Khairat (Ramadan Drive) — Join Youth Insight today.",
+  announcement: "Coming up: Fastabiqul Khairat (Ramadan Drive) - Join Youth Insight today.",
 };
 
 export const seedHome: SiteContentMap["home"] = {
@@ -221,7 +221,7 @@ export const seedGallery: GalleryItem[] = [
 
 export const seedResources: ResourceItem[] = [
   { id: "res-1", title: "Youth Insight Prospectus", description: "An overview of who we are, our mission and programmes.", category: "Prospectus", url: "#", sort: 1 },
-  { id: "res-2", title: "Volunteer Form", description: "Start your journey — sign up as a volunteer.", category: "Form", url: "/join", sort: 2 },
+  { id: "res-2", title: "Volunteer Form", description: "Start your journey - sign up as a volunteer.", category: "Form", url: "/join", sort: 2 },
   { id: "res-3", title: "Associate Form", description: "Ready for the next step? Apply to become an Associate.", category: "Form", url: "/join", sort: 3 },
   { id: "res-4", title: "Recommended Reading", description: "Curated Islamic and educational reading from our Library Department.", category: "Reading", url: "#", sort: 4 },
 ];
@@ -258,13 +258,13 @@ export const seedArticles: Article[] = [
     author: "Hassan Raza",
     published_date: "2026-04-08",
     excerpt:
-      "In an age of information overload and ideological confusion, Islamic knowledge isn't just valuable — it's essential.",
+      "In an age of information overload and ideological confusion, Islamic knowledge isn't just valuable - it's essential.",
     cover_image: null,
     status: "published",
     sort: 1,
     body: `We live in an age of unprecedented access to information. A quick Google search can answer almost any question. YouTube tutorials can teach us anything from coding to cooking. Social media keeps us connected to millions of voices and perspectives.
 
-Yet despite—or perhaps because of—this information overload, young Muslims today face a crisis of understanding when it comes to their faith.
+Yet despite-or perhaps because of-this information overload, young Muslims today face a crisis of understanding when it comes to their faith.
 
 ## The Knowledge Gap
 
@@ -288,7 +288,7 @@ You can't build Islamic understanding from random YouTube videos and social medi
 - Critical Thinking: Engaging with ideas deeply rather than accepting or rejecting them superficially
 - Practical Application: Knowing how to implement Islamic principles in contemporary life
 
-This is what Youth Insight's study circles provide. We don't just discuss abstract theology—we tackle real issues that students face, using authentic Islamic knowledge as our foundation.
+This is what Youth Insight's study circles provide. We don't just discuss abstract theology-we tackle real issues that students face, using authentic Islamic knowledge as our foundation.
 
 ## The Transformation
 
@@ -323,7 +323,7 @@ If you've ever felt like your Islamic knowledge isn't enough to answer the quest
 
 Our study circles are open to all students. Come with your questions, your doubts, your curiosity. Come ready to think, discuss, and grow.
 
-Because in an age of information overload and ideological confusion, Islamic knowledge isn't just valuable—it's essential.`,
+Because in an age of information overload and ideological confusion, Islamic knowledge isn't just valuable-it's essential.`,
   },
   {
     id: "art-2",
@@ -342,25 +342,25 @@ I joined Youth Insight during my second semester, and it completely changed how 
 
 ## 1. Structure Creates Freedom
 
-Before joining, my days felt chaotic. I'd rush through prayers between classes, skip breakfast to finish assignments, and constantly feel guilty about not doing "enough" in any area of my life. Youth Insight's structured approach—monthly meetings, regular study circles, planned activities—taught me that structure doesn't restrict you; it liberates you.
+Before joining, my days felt chaotic. I'd rush through prayers between classes, skip breakfast to finish assignments, and constantly feel guilty about not doing "enough" in any area of my life. Youth Insight's structured approach-monthly meetings, regular study circles, planned activities-taught me that structure doesn't restrict you; it liberates you.
 
 When you know you have a study circle every Tuesday at 4 PM, you plan your week around it. When you commit to a team meetup on Friday, you organize your assignments accordingly. Structure creates accountability, and accountability creates consistency.
 
 ## 2. Community Makes Everything Easier
 
-The most valuable thing I've gained from Youth Insight isn't just Islamic knowledge or leadership skills—it's the community. When you're surrounded by people who share your values and goals, maintaining your faith on campus becomes natural rather than difficult.
+The most valuable thing I've gained from Youth Insight isn't just Islamic knowledge or leadership skills-it's the community. When you're surrounded by people who share your values and goals, maintaining your faith on campus becomes natural rather than difficult.
 
 Need to pray Zuhr? Your Youth Insight friends are heading to the prayer room too. Struggling with an assignment? Someone in your chapter is taking the same course. Feeling spiritually low? Your study circle is there for support and encouragement.
 
 ## 3. Knowledge Brings Clarity
 
-Our study circles don't just cover "Islamic topics"—they address real questions that students face. How do I maintain my character in a mixed environment? What's the Islamic perspective on modern career choices? How do I balance family expectations with personal goals?
+Our study circles don't just cover "Islamic topics"-they address real questions that students face. How do I maintain my character in a mixed environment? What's the Islamic perspective on modern career choices? How do I balance family expectations with personal goals?
 
 Having clarity on these issues reduces the mental burden. You're not constantly questioning your choices or feeling conflicted about your identity. You know who you are, what you stand for, and where you're going.
 
 ## 4. Service Gives Purpose
 
-When your university experience is just about grades and graduation, it feels hollow. But when you're part of something bigger—working toward establishing Islamic values in society, helping fellow students grow, organizing events that benefit the community—your daily struggles gain meaning.
+When your university experience is just about grades and graduation, it feels hollow. But when you're part of something bigger-working toward establishing Islamic values in society, helping fellow students grow, organizing events that benefit the community-your daily struggles gain meaning.
 
 That 8 AM class becomes bearable when you remember you're building knowledge to serve a greater purpose. That difficult project becomes manageable when you see it as developing skills you'll use to benefit the ummah.
 
@@ -370,9 +370,9 @@ Here's what I've realized: balance doesn't mean giving equal time to everything.
 
 When I'm in class, I focus on learning. When I'm in a study circle, I engage deeply with the discussion. When I'm with family, I'm genuinely there. When I'm working on a Youth Insight project, I give it my best effort.
 
-Youth Insight hasn't added to my stress—it's given me tools to manage it. The friends I've made, the knowledge I've gained, and the sense of purpose I've developed have made university life not just manageable, but meaningful.
+Youth Insight hasn't added to my stress-it's given me tools to manage it. The friends I've made, the knowledge I've gained, and the sense of purpose I've developed have made university life not just manageable, but meaningful.
 
-If you're struggling to find balance, maybe what you need isn't less commitment—maybe you need the right kind of commitment. Come to one of our study circles. Attend a public event. Talk to current members. You might discover, like I did, that the missing piece wasn't time management—it was community, clarity, and purpose.`,
+If you're struggling to find balance, maybe what you need isn't less commitment-maybe you need the right kind of commitment. Come to one of our study circles. Attend a public event. Talk to current members. You might discover, like I did, that the missing piece wasn't time management-it was community, clarity, and purpose.`,
   },
   {
     id: "art-3",
@@ -421,11 +421,11 @@ The Talent Expo 2024 set new benchmarks for student events in Islamabad:
 - 25+ sponsors and partners supporting the event
 - 5,000+ visitors including students, families, and community members
 
-"This wasn't just an event—it was a movement," says Nafeel Javaid, Chief Coordinator and lead organizer. "We proved that when students from different universities unite under a common Islamic vision, incredible things happen. The collaboration, dedication, and spirit displayed by every chapter was truly inspiring."
+"This wasn't just an event-it was a movement," says Nafeel Javaid, Chief Coordinator and lead organizer. "We proved that when students from different universities unite under a common Islamic vision, incredible things happen. The collaboration, dedication, and spirit displayed by every chapter was truly inspiring."
 
 ## Unity in Diversity
 
-One of the expo's most beautiful aspects was witnessing students from different universities, backgrounds, and disciplines coming together as one ummah. FAST students collaborated with COMSATS teams, SZABIST volunteers supported IQRA participants, and Air University members coordinated with PIEAS chapters—all working toward a shared goal.
+One of the expo's most beautiful aspects was witnessing students from different universities, backgrounds, and disciplines coming together as one ummah. FAST students collaborated with COMSATS teams, SZABIST volunteers supported IQRA participants, and Air University members coordinated with PIEAS chapters-all working toward a shared goal.
 
 "The bonds formed during this expo will last a lifetime," shares Abdullah, COMSATS Chapter President. "We weren't competing against each other; we were building something together. That's the true spirit of Youth Insight."
 

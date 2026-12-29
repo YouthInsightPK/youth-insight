@@ -19,18 +19,18 @@ export default async function MemberDetailPage({
   const canDelete = Boolean(auth.profile?.is_super_admin) && auth.userId !== member.id;
 
   const details: [string, string][] = [
-    ["Email", member.email || "—"],
-    ["WhatsApp", member.whatsapp || "—"],
-    ["Gender", member.gender || "—"],
-    ["City", member.city || "—"],
-    ["University", member.university || "—"],
-    ["Degree & semester", member.degree_program || "—"],
-    ["Resident type", member.resident_type === "day_scholar" ? "Day scholar" : member.resident_type === "hostelite" ? "Hostelite" : "—"],
-    ["Area of interest", member.area_of_interest || "—"],
-    ["Skills", member.skills || "—"],
-    ["Hours / week", member.hours_available || "—"],
-    ["Previous experience", member.prev_experience || "—"],
-    ["How heard", member.how_heard || "—"],
+    ["Email", member.email || "-"],
+    ["WhatsApp", member.whatsapp || "-"],
+    ["Gender", member.gender || "-"],
+    ["City", member.city || "-"],
+    ["University", member.university || "-"],
+    ["Degree & semester", member.degree_program || "-"],
+    ["Resident type", member.resident_type === "day_scholar" ? "Day scholar" : member.resident_type === "hostelite" ? "Hostelite" : "-"],
+    ["Area of interest", member.area_of_interest || "-"],
+    ["Skills", member.skills || "-"],
+    ["Hours / week", member.hours_available || "-"],
+    ["Previous experience", member.prev_experience || "-"],
+    ["How heard", member.how_heard || "-"],
     ["Code verified", member.code_verified ? "Yes" : "No"],
     ["Joined", formatDate(member.created_at)],
   ];
@@ -70,7 +70,7 @@ export default async function MemberDetailPage({
             <dt className="text-xs font-medium uppercase tracking-wider text-muted">
               Why they want to join
             </dt>
-            <dd className="prose-content mt-0.5 text-sm">{member.motivation || "—"}</dd>
+            <dd className="prose-content mt-0.5 text-sm">{member.motivation || "-"}</dd>
           </div>
         </dl>
       </div>

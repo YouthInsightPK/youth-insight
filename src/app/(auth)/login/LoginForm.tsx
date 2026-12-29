@@ -24,7 +24,7 @@ export function LoginForm() {
 
     if (!isSupabaseConfigured()) {
       setError(
-        "Login is not available yet — connect Supabase to enable accounts. See SETUP.md.",
+        "Login is not available yet - connect Supabase to enable accounts. See SETUP.md.",
       );
       return;
     }

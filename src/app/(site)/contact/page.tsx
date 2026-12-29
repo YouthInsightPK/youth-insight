@@ -53,7 +53,7 @@ export default async function ContactPage() {
       <PageHeader
         eyebrow="FAQs & Contact"
         title="Get in touch"
-        description="Questions about joining, chapters or events? Reach out — we'd love to hear from you."
+        description="Questions about joining, chapters or events? Reach out - we'd love to hear from you."
       />
 
       <section className="container-px py-16">

@@ -72,7 +72,7 @@ export const SINGLETONS: Record<string, SingletonConfig> = {
   },
   chapters_cta: {
     key: "chapters_cta",
-    label: "Chapters — Start a chapter",
+    label: "Chapters - Start a chapter",
     description: "The 'Start a new chapter' call-to-action and contact info.",
     icon: "GraduationCap",
     fields: [
@@ -95,7 +95,7 @@ export const SINGLETONS: Record<string, SingletonConfig> = {
   },
   faq_intro: {
     key: "faq_intro",
-    label: "FAQ — Quick answers",
+    label: "FAQ - Quick answers",
     description: "The three quick answers shown on the Contact page.",
     icon: "HelpCircle",
     fields: [
@@ -119,7 +119,7 @@ export const SINGLETONS: Record<string, SingletonConfig> = {
   },
   resources_intro: {
     key: "resources_intro",
-    label: "Resources — Intro",
+    label: "Resources - Intro",
     description: "Intro text on the Resources page.",
     icon: "FolderOpen",
     fields: [{ name: "intro", label: "Intro", type: "textarea" }],

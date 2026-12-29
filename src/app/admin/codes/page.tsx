@@ -54,7 +54,7 @@ export default async function CodesPage() {
                         {c.code}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-ink/80">{c.email ?? "—"}</td>
+                    <td className="px-4 py-3 text-ink/80">{c.email ?? "-"}</td>
                     <td className="px-4 py-3">
                       {c.used ? (
                         <span className="badge bg-emerald-50 text-emerald-700">Confirmed</span>

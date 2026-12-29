@@ -43,6 +43,7 @@ export function PageHeader({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-brand-100 bg-gradient-to-br from-brand-50 via-white to-accent-50">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-dots opacity-60" />
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-200/40 blur-3xl"
@@ -69,8 +70,8 @@ export function PageHeader({
 
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="card flex flex-col items-center justify-center px-6 py-10 text-center transition hover:-translate-y-0.5 hover:shadow-lg">
-      <span className="text-4xl font-extrabold text-brand-500 sm:text-5xl">
+    <div className="card card-hover flex flex-col items-center justify-center px-6 py-10 text-center">
+      <span className="text-gradient font-display text-4xl font-extrabold sm:text-5xl">
         {value}
       </span>
       <span className="mt-2 text-sm font-medium text-muted">{label}</span>

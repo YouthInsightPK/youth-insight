@@ -1,5 +1,5 @@
 -- ============================================================================
--- Youth Insight — database schema
+-- Youth Insight - database schema
 -- Run this in the Supabase SQL editor (or via `supabase db push`).
 -- Everything the public site shows lives here and is managed from the
 -- Admin / SuperAdmin portals.
@@ -292,7 +292,7 @@ create policy profiles_staff_update on public.profiles
   for update using (public.is_staff()) with check (public.is_staff());
 
 -- (Profile INSERT and role/admin changes are done server-side with the
---  service-role key, which bypasses RLS — see the app's server actions.)
+--  service-role key, which bypasses RLS - see the app's server actions.)
 
 -- Registration codes: staff only via anon/auth; the app uses service role. --
 drop policy if exists registration_codes_staff on public.registration_codes;

@@ -16,11 +16,11 @@ import {
 } from "@/lib/types";
 
 const ROLES: { value: MembershipRole; desc: string; approval: boolean }[] = [
-  { value: "volunteer", desc: "Start here — get involved in activities and study circles.", approval: false },
+  { value: "volunteer", desc: "Start here - get involved in activities and study circles.", approval: false },
   { value: "member", desc: "An active, committed participant of Youth Insight.", approval: false },
-  { value: "associate", desc: "Existing Associate — requires wing-head approval.", approval: true },
-  { value: "provisional", desc: "Existing Provisional Member — requires approval.", approval: true },
-  { value: "executive", desc: "Existing Executive Member — requires approval.", approval: true },
+  { value: "associate", desc: "Existing Associate - requires wing-head approval.", approval: true },
+  { value: "provisional", desc: "Existing Provisional Member - requires approval.", approval: true },
+  { value: "executive", desc: "Existing Executive Member - requires approval.", approval: true },
 ];
 
 export function SignupForm() {
@@ -40,7 +40,7 @@ export function SignupForm() {
       <h1 className="text-2xl font-bold text-brand-700">Create your account</h1>
       <p className="mt-1.5 text-sm text-muted">
         New applicants choose <strong>Volunteer</strong> or <strong>Member</strong>.
-        Existing Associates, Provisional and Executive Members may also register —
+        Existing Associates, Provisional and Executive Members may also register -
         your wing head approves those.
       </p>
 
@@ -106,7 +106,7 @@ export function SignupForm() {
         </Fieldset>
 
         {/* Optional fields */}
-        <Fieldset title="Optional" subtitle="Helps us place you better — you can skip these.">
+        <Fieldset title="Optional" subtitle="Helps us place you better - you can skip these.">
           <Grid>
             <Field label="Skills" name="skills" placeholder="design, video editing, writing…" />
             <Field label="Hours available / week" name="hours_available" placeholder="e.g. 4-6" />
@@ -240,7 +240,7 @@ function SuccessStep({
         {approved ? (
           <>
             Your registration is complete and your account is active. Welcome to the
-            Youth Insight family — you can log in and access your portal now.
+            Youth Insight family - you can log in and access your portal now.
           </>
         ) : (
           <>

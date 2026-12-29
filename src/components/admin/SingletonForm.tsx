@@ -51,7 +51,7 @@ export function SingletonForm({
 
       {state?.ok && (
         <p className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
-          <CheckCircle2 className="h-4 w-4" /> Saved — changes are live on the website.
+          <CheckCircle2 className="h-4 w-4" /> Saved - changes are live on the website.
         </p>
       )}
       {state && !state.ok && (

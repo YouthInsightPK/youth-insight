@@ -22,7 +22,7 @@ export default async function TeamPage() {
       <PageHeader
         eyebrow="Our Team"
         title="The people behind Youth Insight"
-        description="Our society works at city level — President, General Secretary, central departments, City Cabinet and Presidents' Council — with chapters across universities."
+        description="Our society works at city level - President, General Secretary, central departments, City Cabinet and Presidents' Council - with chapters across universities."
       />
 
       {/* Office bearers */}

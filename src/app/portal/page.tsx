@@ -122,18 +122,18 @@ export default async function PortalDashboard() {
         </div>
 
         <dl className="grid gap-x-8 gap-y-5 p-6 sm:grid-cols-2">
-          <Detail icon={Mail} label="Email" value={profile.email || email || "—"} />
-          <Detail icon={Phone} label="WhatsApp" value={profile.whatsapp || "—"} />
-          <Detail icon={MapPin} label="City" value={profile.city || "—"} />
+          <Detail icon={Mail} label="Email" value={profile.email || email || "-"} />
+          <Detail icon={Phone} label="WhatsApp" value={profile.whatsapp || "-"} />
+          <Detail icon={MapPin} label="City" value={profile.city || "-"} />
           <Detail
             icon={GraduationCap}
             label="University"
-            value={profile.university || "—"}
+            value={profile.university || "-"}
           />
-          <Detail label="Degree & semester" value={profile.degree_program || "—"} />
+          <Detail label="Degree & semester" value={profile.degree_program || "-"} />
           <Detail label="Resident type" value={labelResident(profile.resident_type)} />
-          <Detail label="Area of interest" value={profile.area_of_interest || "—"} />
-          <Detail label="Skills" value={profile.skills || "—"} />
+          <Detail label="Area of interest" value={profile.area_of_interest || "-"} />
+          <Detail label="Skills" value={profile.skills || "-"} />
         </dl>
       </div>
 
@@ -158,7 +158,7 @@ export default async function PortalDashboard() {
 function labelResident(v: string | null) {
   if (v === "hostelite") return "Hostelite";
   if (v === "day_scholar") return "Day scholar";
-  return v || "—";
+  return v || "-";
 }
 
 function Detail({

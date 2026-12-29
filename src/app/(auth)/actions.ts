@@ -76,7 +76,7 @@ export async function registerUser(
     return {
       ok: false,
       error:
-        "Sign-up is not available yet — connect Supabase (and the service-role key) to enable accounts. See SETUP.md.",
+        "Sign-up is not available yet - connect Supabase (and the service-role key) to enable accounts. See SETUP.md.",
     };
   }
 

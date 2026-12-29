@@ -43,7 +43,7 @@ export function MemberEditForm({
               Wing
             </label>
             <select id="wing" name="wing" defaultValue={member.wing ?? ""} className="input">
-              <option value="">—</option>
+              <option value="">-</option>
               <option value="west">West</option>
               <option value="east">East</option>
               <option value="central">Central</option>

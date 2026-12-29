@@ -4,6 +4,7 @@
   Youth Insight brand design system
   - Primary: teal (headings, nav, buttons)
   - Accent: orange (rules, highlights, CTAs)
+  - Display: Sora (headings) · Body: Inter
   - Supporting brand spectrum from the star/people logo
 */
 
@@ -34,8 +35,15 @@
   --color-muted: #5b6b70;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(16 63 75 / 0.06), 0 8px 24px rgb(16 63 75 / 0.06);
+  --shadow-soft: 0 1px 2px rgb(16 63 75 / 0.04), 0 6px 16px -8px rgb(16 63 75 / 0.12);
+  --shadow-card: 0 1px 2px rgb(16 63 75 / 0.05), 0 12px 30px -14px rgb(16 63 75 / 0.16);
+  --shadow-card-hover: 0 2px 4px rgb(16 63 75 / 0.06),
+    0 26px 50px -18px rgb(16 63 75 / 0.26);
+  --shadow-accent: 0 8px 20px -8px rgb(239 122 31 / 0.5);
+  --shadow-brand: 0 8px 20px -8px rgb(26 122 140 / 0.45);
 }
 
 :root {
@@ -52,6 +60,47 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display font + tighter tracking for all headings, site-wide */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #bfe6ec;
+  color: var(--color-brand-900);
+}
+
+/* Decorative keyframes (motion-safe) */
+@keyframes yi-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes yi-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes yi-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Reusable component classes */
@@ -61,39 +110,73 @@ body {
   }
 
   .section-eyebrow {
-    @apply text-sm font-semibold uppercase tracking-wider text-accent-500;
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-accent-600;
+  }
+  .section-eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-5 bg-accent-400;
   }
 
   .section-title {
-    @apply text-brand-600 font-bold tracking-tight;
+    @apply font-extrabold tracking-tight text-brand-700;
+    font-family: var(--font-display);
   }
 
   .accent-rule {
-    @apply mt-3 h-1 w-20 rounded-full bg-accent-500;
+    @apply mt-4 h-1 w-16 rounded-full;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-accent-500),
+      var(--color-accent-300)
+    );
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(
+      120deg,
+      var(--color-brand-700),
+      var(--color-brand-500) 60%,
+      var(--color-brand-400)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle dotted texture for hero / feature panels */
+  .bg-dots {
+    background-image: radial-gradient(
+      rgb(26 122 140 / 0.09) 1px,
+      transparent 1.4px
+    );
+    background-size: 22px 22px;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 bg-brand-500 text-white hover:bg-brand-600;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 bg-brand-500 text-white shadow-sm hover:bg-brand-600 hover:shadow-md;
   }
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 bg-accent-500 text-white hover:bg-accent-600;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 bg-accent-500 text-white shadow-[var(--shadow-accent)] hover:bg-accent-600;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 border border-brand-500 text-brand-600 hover:bg-brand-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 border border-brand-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 text-brand-600 hover:bg-brand-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 text-brand-700 hover:bg-brand-50;
   }
 
   .card {
     @apply rounded-2xl border border-brand-100 bg-white shadow-[var(--shadow-card)];
   }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[var(--shadow-card-hover)];
+  }
 
   .input {
-    @apply w-full rounded-lg border border-brand-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200;
+    @apply w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink;
@@ -104,5 +187,26 @@ body {
   }
   .prose-content {
     @apply leading-relaxed text-[15px] text-slate-700;
+  }
+
+  .animate-float {
+    animation: yi-float 7s ease-in-out infinite;
+  }
+  .animate-rise {
+    animation: yi-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-spin-slow {
+    animation: yi-spin-slow 40s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-rise,
+  .animate-spin-slow {
+    animation: none;
   }
 }

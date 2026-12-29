@@ -45,7 +45,7 @@ export default function AuthLayout({
           </h2>
           <p className="mt-4 max-w-sm text-brand-100">
             Join a community of students building knowledge, character and
-            leadership — and shaping Pakistan&apos;s future together.
+            leadership - and shaping Pakistan&apos;s future together.
           </p>
         </div>
 

@@ -21,7 +21,7 @@ export async function createClient() {
             cookieStore.set(name, value, options),
           );
         } catch {
-          // Called from a Server Component — cookies are read-only here.
+          // Called from a Server Component - cookies are read-only here.
           // Session refresh is handled by middleware, so this is safe to ignore.
         }
       },
@@ -29,7 +29,7 @@ export async function createClient() {
   });
 }
 
-// Service-role client — bypasses RLS. Only use in trusted server code
+// Service-role client - bypasses RLS. Only use in trusted server code
 // (admin actions, approvals) after you've checked the caller's permissions.
 export function createAdminClient() {
   return createServerClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {

@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Youth Insight — domain & content types
+// Youth Insight - domain & content types
 // Everything the public site renders is modelled here so it can be managed
 // from the Admin / SuperAdmin portals.
 // ---------------------------------------------------------------------------

@@ -83,7 +83,7 @@ export default async function MembersPage({
                 {members.map((m) => (
                   <tr key={m.id} className="border-b border-brand-50 last:border-0 hover:bg-brand-50/30">
                     <td className="px-4 py-3">
-                      <div className="font-medium text-ink">{m.full_name || "—"}</div>
+                      <div className="font-medium text-ink">{m.full_name || "-"}</div>
                       <div className="text-xs text-muted">{m.email}</div>
                     </td>
                     <td className="px-4 py-3">
@@ -94,7 +94,7 @@ export default async function MembersPage({
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-ink/80">{m.university || "—"}</td>
+                    <td className="px-4 py-3 text-ink/80">{m.university || "-"}</td>
                     <td className="px-4 py-3">
                       <StatusBadge status={m.status} />
                       {!m.code_verified && (

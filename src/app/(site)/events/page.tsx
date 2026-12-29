@@ -20,7 +20,7 @@ export default async function EventsPage() {
       <PageHeader
         eyebrow="Events & Gallery"
         title="What's happening at Youth Insight"
-        description="From Ramadan drives to talent expos — here's what's coming up and what we've recently held."
+        description="From Ramadan drives to talent expos - here's what's coming up and what we've recently held."
       />
 
       {/* Upcoming */}
@@ -103,7 +103,7 @@ export default async function EventsPage() {
           <div className="mt-10">
             <EmptyState
               title="Gallery coming soon"
-              description="Photos from our camps, orientations, seminars, stalls and community visits will appear here. (Admins can upload images with captions — with permission for photos of children.)"
+              description="Photos from our camps, orientations, seminars, stalls and community visits will appear here. (Admins can upload images with captions - with permission for photos of children.)"
             />
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {gallery.map((g) => (

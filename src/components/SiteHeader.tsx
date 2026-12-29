@@ -33,7 +33,7 @@ export function SiteHeader({
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-100 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-brand-100 bg-white/80 shadow-[0_1px_0_rgb(16_63_75/0.02)] backdrop-blur-md">
       <div className="container-px flex h-16 items-center justify-between gap-4">
         <Logo orgName={orgName} />
 
@@ -43,10 +43,10 @@ export function SiteHeader({
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 isActive(item.href)
-                  ? "text-brand-600"
-                  : "text-ink/70 hover:text-brand-600",
+                  ? "bg-brand-50 text-brand-700"
+                  : "text-ink/70 hover:bg-brand-50/70 hover:text-brand-600",
               )}
             >
               {item.label}

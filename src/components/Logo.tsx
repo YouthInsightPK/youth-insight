@@ -32,24 +32,14 @@ export function Logo({
         className="h-auto w-36 object-contain"
       />
     ) : (
-      <span className="flex items-center gap-2.5">
-        <Image
-          src="/brand/logo-icon.png"
-          alt=""
-          width={40}
-          height={40}
-          className="h-9 w-9 object-contain"
-          priority
-        />
-        <span className="flex flex-col leading-none">
-          <span className="text-lg font-extrabold tracking-tight text-brand-700">
-            YOUTH
-          </span>
-          <span className="text-lg font-extrabold tracking-tight text-brand-500">
-            INSIGHT
-          </span>
-        </span>
-      </span>
+      <Image
+        src="/brand/logo-nav.png"
+        alt={orgName}
+        width={174}
+        height={76}
+        className="h-10 w-auto object-contain sm:h-11"
+        priority
+      />
     );
 
   if (href === null) {

@@ -203,7 +203,7 @@ export async function updateMember(
   return { ok: true, message: "Member updated." };
 }
 
-// Admin/SuperAdmin flags — super admin only, via service role.
+// Admin/SuperAdmin flags - super admin only, via service role.
 export async function setAdminFlags(
   id: string,
   isAdmin: boolean,

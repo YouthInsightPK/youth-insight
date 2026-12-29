@@ -20,7 +20,7 @@ export default async function NewsPage() {
       <PageHeader
         eyebrow="News & Articles"
         title="Stories from our community"
-        description="Reflections on faith, campus life and leadership — plus the latest from across our chapters."
+        description="Reflections on faith, campus life and leadership - plus the latest from across our chapters."
       />
 
       <section className="container-px py-16">

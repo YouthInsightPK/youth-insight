@@ -46,7 +46,7 @@ export async function updateProfile(
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
   }
 
-  // Only self-editable fields — role/status/admin flags are never touched here.
+  // Only self-editable fields - role/status/admin flags are never touched here.
   const { error } = await supabase
     .from("profiles")
     .update(parsed.data)

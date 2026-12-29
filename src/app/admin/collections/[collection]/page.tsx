@@ -31,7 +31,7 @@ export default async function CollectionListPage({
       );
     }
     if (type === "date") return formatDate(v as string);
-    const s = v == null ? "—" : String(v);
+    const s = v == null ? "-" : String(v);
     return s.length > 60 ? s.slice(0, 60) + "…" : s;
   }
 

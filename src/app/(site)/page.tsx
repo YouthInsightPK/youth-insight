@@ -33,16 +33,19 @@ export default async function HomePage() {
       icon: HandHeart,
       title: "Volunteerism",
       body: "Serve your campus and community through drives, camps and study circles.",
+      tile: "from-brand-500 to-brand-700",
     },
     {
       icon: Flag,
       title: "Patriotism",
       body: "Work for a better Pakistan, rooted in empathy, innovation and excellence.",
+      tile: "from-accent-400 to-accent-600",
     },
     {
       icon: Compass,
       title: "Leadership",
       body: "Grow from Volunteer to Executive Member on a path of character and skill.",
+      tile: "from-brand-400 to-brand-600",
     },
   ];
 
@@ -50,6 +53,7 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-accent-50">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-dots opacity-70" />
         <div
           aria-hidden
           className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent-200/40 blur-3xl"
@@ -59,10 +63,10 @@ export default async function HomePage() {
           className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl"
         />
         <div className="container-px relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
-          <div>
+          <div className="animate-rise">
             <p className="section-eyebrow">{home.hero_subtitle}</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-brand-700 sm:text-5xl">
-              {home.hero_title}
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-700 sm:text-5xl">
+              <span className="text-gradient">{home.hero_title}</span>
             </h1>
             <div className="accent-rule" />
             <p className="prose-content mt-6 max-w-xl text-lg">{home.hero_body}</p>
@@ -75,31 +79,52 @@ export default async function HomePage() {
                 {home.secondary_cta_label}
               </Link>
             </div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <HandHeart className="h-4 w-4 text-brand-500" /> Volunteerism
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Flag className="h-4 w-4 text-accent-500" /> Patriotism
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Compass className="h-4 w-4 text-brand-500" /> Leadership
+              </span>
+            </div>
           </div>
 
-          <div className="relative mx-auto flex max-w-md items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-white/60 blur-2xl" />
+          <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center">
+            <div
+              aria-hidden
+              className="animate-spin-slow absolute inset-6 rounded-full border border-dashed border-brand-200"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-10 rounded-full bg-gradient-to-br from-white to-brand-50 shadow-[var(--shadow-card)]"
+            />
+            <div aria-hidden className="absolute inset-0 rounded-full bg-white/50 blur-2xl" />
             <Image
               src="/brand/logo-icon.png"
               alt="Youth Insight"
               width={420}
               height={420}
               priority
-              className="relative w-full max-w-sm object-contain drop-shadow-xl"
+              className="animate-float relative w-full max-w-xs object-contain drop-shadow-xl"
             />
           </div>
         </div>
       </section>
 
       {/* Three domains */}
-      <section className="container-px py-16">
+      <section className="container-px -mt-10 py-16">
         <div className="grid gap-6 md:grid-cols-3">
           {domains.map((d) => (
-            <div key={d.title} className="card p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
-                <d.icon className="h-6 w-6" />
+            <div key={d.title} className="card card-hover group p-6">
+              <div
+                className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${d.tile} text-white shadow-[var(--shadow-brand)] transition-transform duration-300 group-hover:-rotate-6`}
+              >
+                <d.icon className="h-7 w-7" />
               </div>
-              <h3 className="mt-4 text-lg font-bold text-ink">{d.title}</h3>
+              <h3 className="mt-5 text-lg font-bold text-ink">{d.title}</h3>
               <p className="prose-content mt-2 text-sm">{d.body}</p>
             </div>
           ))}
@@ -177,9 +202,11 @@ export default async function HomePage() {
               {upcoming.map((e) => (
                 <div
                   key={e.id}
-                  className="rounded-2xl border border-brand-700 bg-brand-800 p-5"
+                  className="rounded-2xl border border-brand-700 bg-brand-800/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent-400/60 hover:bg-brand-800"
                 >
-                  <CalendarDays className="h-6 w-6 text-accent-300" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/15 text-accent-300">
+                    <CalendarDays className="h-5 w-5" />
+                  </div>
                   <h3 className="mt-3 font-semibold">{e.title}</h3>
                   {e.description && (
                     <p className="mt-1.5 text-sm text-brand-100">{e.description}</p>
@@ -208,15 +235,16 @@ export default async function HomePage() {
               <Link
                 key={a.id}
                 href={`/news/${a.slug}`}
-                className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg"
+                className="card card-hover group flex flex-col overflow-hidden"
               >
-                <div className="flex h-40 items-center justify-center bg-gradient-to-br from-brand-500 to-brand-700 p-6">
+                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-brand-500 to-brand-700 p-6">
+                  <div aria-hidden className="absolute inset-0 bg-dots opacity-20" />
                   <Image
                     src="/brand/logo-icon.png"
                     alt=""
                     width={72}
                     height={72}
-                    className="h-16 w-16 object-contain opacity-90"
+                    className="relative h-16 w-16 object-contain opacity-90 transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
@@ -248,7 +276,7 @@ export default async function HomePage() {
           </h2>
           <p className="relative mx-auto mt-3 max-w-xl text-brand-50">
             Join a supportive community of students building knowledge, character
-            and skills — and shaping Pakistan&apos;s future together.
+            and skills - and shaping Pakistan&apos;s future together.
           </p>
           <div className="relative mt-7 flex flex-wrap justify-center gap-3">
             <Link href="/join" className="btn-accent text-base">

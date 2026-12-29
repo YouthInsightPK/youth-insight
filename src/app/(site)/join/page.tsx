@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Join Us",
-  description: "Your path into Youth Insight — from Volunteer to Executive Member.",
+  description: "Your path into Youth Insight - from Volunteer to Executive Member.",
 };
 
 export default async function JoinPage() {

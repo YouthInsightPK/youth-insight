@@ -44,7 +44,7 @@ export default async function UsersPage() {
                         </div>
                         <div>
                           <div className="font-medium text-ink">
-                            {m.full_name || "—"}
+                            {m.full_name || "-"}
                             {isSelf && <span className="ml-2 text-xs text-muted">(you)</span>}
                           </div>
                           <div className="text-xs text-muted">{m.email}</div>
