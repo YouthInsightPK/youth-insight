@@ -39,10 +39,13 @@ async function superAdminExists(): Promise<boolean> {
   return (count ?? 0) > 0;
 }
 
-export async function bootstrapAvailable(): Promise<boolean> {
-  if (!isSupabaseConfigured() || !hasServiceRole()) return false;
-  if (superAdminEmails().length === 0) return false;
-  return !(await superAdminExists());
+export type BootstrapStatus = "available" | "no_service" | "no_emails" | "exists";
+
+export async function bootstrapStatus(): Promise<BootstrapStatus> {
+  if (!isSupabaseConfigured() || !hasServiceRole()) return "no_service";
+  if (superAdminEmails().length === 0) return "no_emails";
+  if (await superAdminExists()) return "exists";
+  return "available";
 }
 
 const roleEnum = z.enum([
