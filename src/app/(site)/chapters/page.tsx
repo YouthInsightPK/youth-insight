@@ -20,7 +20,7 @@ export default async function ChaptersPage() {
         description={`Youth Insight runs ${active.length}+ university chapters, each led by a student President who sets the chapter's own hierarchy.`}
       />
 
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <SectionHeading eyebrow="Active Chapters" title="Where you'll find us" />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {active.map((c) => (

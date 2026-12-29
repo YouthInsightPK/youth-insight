@@ -19,7 +19,7 @@ export default async function FaqsPage() {
         description="Everything you need to know about Youth Insight and how to get involved."
       />
 
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="mx-auto max-w-3xl space-y-4">
           {faqs.map((f) => (
             <details

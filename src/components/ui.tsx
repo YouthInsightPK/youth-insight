@@ -105,7 +105,7 @@ export function EmptyState({
   description?: string;
 }) {
   return (
-    <div className="card flex flex-col items-center justify-center px-6 py-16 text-center">
+    <div className="card flex flex-col items-center justify-center px-6 py-12 sm:py-16 text-center">
       <p className="text-lg font-semibold text-ink">{title}</p>
       {description && (
         <p className="prose-content mt-2 max-w-md">{description}</p>

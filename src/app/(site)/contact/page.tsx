@@ -56,7 +56,7 @@ export default async function ContactPage() {
         description="Questions about joining, chapters or events? Reach out - we'd love to hear from you."
       />
 
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           {/* Info */}
           <div className="space-y-6">

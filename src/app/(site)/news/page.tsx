@@ -23,7 +23,7 @@ export default async function NewsPage() {
         description="Reflections on faith, campus life and leadership - plus the latest from across our chapters."
       />
 
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         {featured && (
           <Link
             href={`/news/${featured.slug}`}

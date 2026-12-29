@@ -21,7 +21,7 @@ export default async function AboutPage() {
         description={about.who_we_are}
       />
 
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="grid gap-8 md:grid-cols-3">
           <article className="card p-6">
             <h3 className="text-lg font-bold text-brand-600">Who we are</h3>
@@ -42,7 +42,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Vision */}
-      <section className="bg-gradient-to-r from-brand-600 to-brand-500 py-16 text-white">
+      <section className="bg-gradient-to-r from-brand-600 to-brand-500 py-12 sm:py-16 text-white">
         <div className="container-px text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
             <Eye className="h-7 w-7" />
@@ -57,7 +57,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Mission & Objectives */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Our Mission" title="Four commitments" />
@@ -105,7 +105,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Figures */}
-      <section className="bg-brand-50/60 py-16">
+      <section className="bg-brand-50/60 py-12 sm:py-16">
         <div className="container-px">
           <SectionHeading eyebrow="Our Figures" title="Our community in numbers" center />
           <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
@@ -117,7 +117,7 @@ export default async function AboutPage() {
       </section>
 
       {/* Why join + how organised */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="card p-8">
             <h3 className="text-xl font-bold text-brand-600">Why join Youth Insight</h3>

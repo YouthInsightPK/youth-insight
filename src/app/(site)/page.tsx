@@ -79,7 +79,7 @@ export default async function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl"
         />
-        <div className="container-px relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+        <div className="container-px relative grid items-center gap-8 py-14 sm:gap-12 sm:py-24 lg:grid-cols-2">
           <div className="animate-rise">
             <p className="section-eyebrow">{home.hero_subtitle}</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-700 sm:text-5xl">
@@ -87,12 +87,18 @@ export default async function HomePage() {
             </h1>
             <div className="accent-rule" />
             <p className="prose-content mt-6 max-w-xl text-lg">{home.hero_body}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={home.primary_cta_href} className="btn-accent text-base">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link
+                href={home.primary_cta_href}
+                className="btn-accent justify-center text-base sm:w-auto"
+              >
                 {home.primary_cta_label}
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href={home.secondary_cta_href} className="btn-outline text-base">
+              <Link
+                href={home.secondary_cta_href}
+                className="btn-outline justify-center text-base sm:w-auto"
+              >
                 {home.secondary_cta_label}
               </Link>
             </div>
@@ -109,7 +115,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center">
+          <div className="relative mx-auto flex aspect-square w-full max-w-[260px] items-center justify-center sm:max-w-md">
             <div
               aria-hidden
               className="animate-spin-slow absolute inset-8 rounded-full border border-dashed border-brand-300/40"
@@ -127,7 +133,7 @@ export default async function HomePage() {
       </section>
 
       {/* Three domains */}
-      <section className="container-px -mt-10 py-16">
+      <section className="container-px -mt-10 py-12 sm:py-16">
         <div className="grid gap-6 md:grid-cols-3">
           {domains.map((d) => (
             <div key={d.title} className="card card-hover group p-6">
@@ -144,7 +150,7 @@ export default async function HomePage() {
       </section>
 
       {/* Our figures */}
-      <section className="bg-brand-50/60 py-16">
+      <section className="bg-brand-50/60 py-12 sm:py-16">
         <div className="container-px">
           <SectionHeading
             eyebrow="Our Figures"
@@ -160,7 +166,7 @@ export default async function HomePage() {
       </section>
 
       {/* President message */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <SectionHeading eyebrow="Leadership" title="Message from the President" />
@@ -193,7 +199,7 @@ export default async function HomePage() {
 
       {/* Coming up */}
       {upcoming.length > 0 && (
-        <section className="bg-brand-900 py-16 text-white">
+        <section className="bg-brand-900 py-12 sm:py-16 text-white">
           <div className="container-px">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -232,7 +238,7 @@ export default async function HomePage() {
 
       {/* Latest news */}
       {latest.length > 0 && (
-        <section className="container-px py-16">
+        <section className="container-px py-12 sm:py-16">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <SectionHeading eyebrow="News & Articles" title="From our community" />
             <Link

@@ -29,7 +29,7 @@ export default async function ResourcesPage() {
     <>
       <PageHeader eyebrow="Resources" title="Everything in one place" description={intro.intro} />
 
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map((r) => {
             const Icon = ICONS[r.category] ?? FileText;

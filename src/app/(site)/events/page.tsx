@@ -24,7 +24,7 @@ export default async function EventsPage() {
       />
 
       {/* Upcoming */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <SectionHeading eyebrow="Upcoming Events" title="Mark your calendar" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {upcoming.map((e) => (
@@ -56,7 +56,7 @@ export default async function EventsPage() {
       </section>
 
       {/* Recent */}
-      <section className="bg-brand-50/60 py-16">
+      <section className="bg-brand-50/60 py-12 sm:py-16">
         <div className="container-px">
           <SectionHeading eyebrow="Recent Events" title="Looking back" />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -87,7 +87,7 @@ export default async function EventsPage() {
       </section>
 
       {/* Gallery */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <SectionHeading
           eyebrow="Gallery"
           title="Moments from our journey"

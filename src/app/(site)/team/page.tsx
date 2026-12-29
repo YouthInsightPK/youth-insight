@@ -26,7 +26,7 @@ export default async function TeamPage() {
       />
 
       {/* Office bearers */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <SectionHeading eyebrow="Office Bearers" title="Central leadership" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {bearers.map((b) => (
@@ -51,7 +51,7 @@ export default async function TeamPage() {
       </section>
 
       {/* Departments */}
-      <section className="bg-brand-50/60 py-16">
+      <section className="bg-brand-50/60 py-12 sm:py-16">
         <div className="container-px">
           <SectionHeading eyebrow="Departments" title="How we are organised" />
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -76,7 +76,7 @@ export default async function TeamPage() {
       </section>
 
       {/* Board of advisors */}
-      <section className="container-px py-16">
+      <section className="container-px py-12 sm:py-16">
         <div className="flex items-center gap-2">
           <Award className="h-6 w-6 text-accent-500" />
           <SectionHeading eyebrow="Board of Advisors" title="Guided by experience" />
