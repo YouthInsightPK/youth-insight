@@ -11,6 +11,7 @@ export type FieldType =
   | "select"
   | "date"
   | "image"
+  | "file"
   | "url";
 
 export interface FieldDef {
@@ -73,6 +74,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     fields: [
       { name: "name", label: "Name", type: "text", required: true, listColumn: true },
       { name: "role", label: "Role", type: "text", required: true, placeholder: "President", listColumn: true },
+      { name: "photo_url", label: "Photo", type: "image", help: "A headshot works best. Square images look cleanest." },
       sortField,
     ],
   },
@@ -102,6 +104,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     fields: [
       { name: "name", label: "Name", type: "text", required: true, listColumn: true },
       { name: "designation", label: "Designation", type: "text", placeholder: "CEO, Nayatel", listColumn: true },
+      { name: "photo_url", label: "Photo", type: "image", help: "A headshot works best. Square images look cleanest." },
       sortField,
     ],
   },
@@ -116,6 +119,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     fields: [
       { name: "university", label: "University", type: "text", required: true, listColumn: true },
       { name: "president", label: "President", type: "text", listColumn: true },
+      { name: "logo_url", label: "Logo / photo", type: "image", help: "University logo or a chapter photo." },
       { name: "active", label: "Active", type: "boolean", default: true, listColumn: true },
       sortField,
     ],
@@ -142,6 +146,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
         ],
       },
       { name: "event_date", label: "Date", type: "date" },
+      { name: "image_url", label: "Cover image", type: "image", help: "Shown on the event card and page." },
       { name: "description", label: "Description", type: "textarea" },
       sortField,
     ],
@@ -155,7 +160,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
     description: "Photos (with captions) shown in the Events & Gallery page.",
     orderBy: "sort",
     fields: [
-      { name: "image_url", label: "Image URL", type: "image", required: true, help: "Paste an image URL (get permission for photos of children).", listColumn: true },
+      { name: "image_url", label: "Image", type: "image", required: true, help: "Upload a photo or paste a URL (get permission for photos of children).", listColumn: true },
       { name: "caption", label: "Caption", type: "text", listColumn: true },
       sortField,
     ],
@@ -179,7 +184,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
         options: ["Prospectus", "Brochure", "Form", "Library", "Reading", "Other"].map((c) => ({ value: c, label: c })),
       },
       { name: "description", label: "Description", type: "textarea" },
-      { name: "url", label: "Link / file URL", type: "url", placeholder: "https://… or /join" },
+      { name: "url", label: "File / link", type: "file", help: "Upload a document (PDF, Word, etc.) or paste a link such as /join.", placeholder: "https://… or /join" },
       sortField,
     ],
   },

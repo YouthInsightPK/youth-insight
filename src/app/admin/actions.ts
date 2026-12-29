@@ -25,9 +25,8 @@ function coerce(field: FieldDef, raw: FormDataEntryValue | null): unknown {
   if (field.type === "boolean") return raw === "on" || raw === "true";
   const s = typeof raw === "string" ? raw : "";
   if (field.type === "number") return s === "" ? (field.default ?? 0) : Number(s);
-  if ((field.type === "date" || field.type === "image" || field.type === "url") && s === "") {
-    return null;
-  }
+  if (field.type === "date") return s === "" ? null : s;
+  // image / file / url / text: store the string (empty string when cleared).
   return s;
 }
 

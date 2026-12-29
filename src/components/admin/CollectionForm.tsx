@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, Save } from "lucide-react";
 import { upsertRow, type ActionResult } from "@/app/admin/actions";
 import type { FieldDef } from "@/lib/admin/collections";
+import { MediaUpload } from "./MediaUpload";
 
 export function CollectionForm({
   collectionKey,
@@ -53,7 +54,7 @@ export function CollectionForm({
         {initial?.id ? <input type="hidden" name="id" value={String(initial.id)} /> : null}
 
         {fields.map((f) => (
-          <FieldInput key={f.name} field={f} defaultValue={val(f.name)} />
+          <FieldInput key={f.name} field={f} defaultValue={val(f.name)} folder={collectionKey} />
         ))}
 
         {state && !state.ok && (
@@ -77,9 +78,11 @@ export function CollectionForm({
 function FieldInput({
   field,
   defaultValue,
+  folder,
 }: {
   field: FieldDef;
   defaultValue: string;
+  folder: string;
 }) {
   const req = field.required;
   const common = { id: field.name, name: field.name, required: req };
@@ -120,7 +123,18 @@ function FieldInput({
         </select>
       )}
 
-      {(field.type === "text" || field.type === "image" || field.type === "url") && (
+      {(field.type === "image" || field.type === "file") && (
+        <MediaUpload
+          name={field.name}
+          defaultValue={defaultValue}
+          kind={field.type}
+          folder={folder}
+          required={req}
+          placeholder={field.placeholder}
+        />
+      )}
+
+      {(field.type === "text" || field.type === "url") && (
         <input {...common} type="text" defaultValue={defaultValue} className="input" placeholder={field.placeholder} />
       )}
 

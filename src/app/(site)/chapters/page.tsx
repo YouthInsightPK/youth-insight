@@ -28,9 +28,18 @@ export default async function ChaptersPage() {
               key={c.id}
               className="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
-                <GraduationCap className="h-6 w-6" />
-              </div>
+              {c.logo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={c.logo_url}
+                  alt={c.university}
+                  className="h-12 w-12 shrink-0 rounded-xl object-contain"
+                />
+              ) : (
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
+                  <GraduationCap className="h-6 w-6" />
+                </div>
+              )}
               <div className="min-w-0">
                 <h3 className="truncate font-bold text-ink">{c.university}</h3>
                 <p className="truncate text-sm text-muted">

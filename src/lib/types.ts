@@ -19,6 +19,7 @@ export interface OfficeBearer {
   id: ID;
   role: string;
   name: string;
+  photo_url?: string;
   sort: number;
 }
 
@@ -34,6 +35,7 @@ export interface Advisor {
   id: ID;
   name: string;
   designation: string;
+  photo_url?: string;
   sort: number;
 }
 
@@ -41,6 +43,7 @@ export interface Chapter {
   id: ID;
   university: string;
   president: string;
+  logo_url?: string;
   active: boolean;
   sort: number;
 }
@@ -52,6 +55,7 @@ export interface EventItem {
   title: string;
   type: EventType;
   event_date: string | null;
+  image_url?: string;
   description: string | null;
   sort: number;
 }

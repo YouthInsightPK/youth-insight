@@ -31,9 +31,18 @@ export default async function TeamPage() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {bearers.map((b) => (
             <div key={b.id} className="card p-6 text-center">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-600 text-2xl font-bold text-white">
-                {initials(b.name)}
-              </div>
+              {b.photo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={b.photo_url}
+                  alt={b.name}
+                  className="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-brand-100"
+                />
+              ) : (
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-600 text-2xl font-bold text-white">
+                  {initials(b.name)}
+                </div>
+              )}
               <h3 className="mt-4 font-bold text-ink">{b.name}</h3>
               <p className="mt-1 text-sm font-medium text-accent-600">{b.role}</p>
             </div>
@@ -75,9 +84,18 @@ export default async function TeamPage() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {advisors.map((a) => (
             <div key={a.id} className="card p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
-                <Award className="h-6 w-6" />
-              </div>
+              {a.photo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={a.photo_url}
+                  alt={a.name}
+                  className="h-14 w-14 rounded-full object-cover ring-2 ring-accent-100"
+                />
+              ) : (
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+                  <Award className="h-6 w-6" />
+                </div>
+              )}
               <h3 className="mt-4 font-bold text-ink">{a.name}</h3>
               <p className="mt-1 text-sm text-muted">{a.designation}</p>
             </div>
