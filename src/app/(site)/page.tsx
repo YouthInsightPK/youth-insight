@@ -112,20 +112,15 @@ export default async function HomePage() {
           <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center">
             <div
               aria-hidden
-              className="animate-spin-slow absolute inset-6 rounded-full border border-dashed border-brand-200"
+              className="animate-spin-slow absolute inset-8 rounded-full border border-dashed border-brand-300/40"
             />
-            <div
-              aria-hidden
-              className="absolute inset-10 rounded-full bg-gradient-to-br from-white to-brand-50 shadow-[var(--shadow-card)]"
-            />
-            <div aria-hidden className="absolute inset-0 rounded-full bg-white/50 blur-2xl" />
             <Image
               src="/brand/logo-icon.png"
               alt="Youth Insight"
               width={420}
               height={420}
               priority
-              className="animate-float relative w-full max-w-xs object-contain drop-shadow-xl"
+              className="animate-spin-slow relative w-full max-w-xs object-contain drop-shadow-xl"
             />
           </div>
         </div>
