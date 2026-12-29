@@ -225,6 +225,66 @@ export async function setAdminFlags(
   return { ok: true, message: "Roles updated." };
 }
 
+// Create a new Admin or SuperAdmin account. SuperAdmin only.
+export async function createStaffUser(
+  _prev: ActionResult | null,
+  formData: FormData,
+): Promise<ActionResult> {
+  try {
+    await requireSuperAdmin();
+  } catch {
+    return { ok: false, error: "Only a SuperAdmin can create staff accounts." };
+  }
+  if (!hasServiceRole()) return { ok: false, error: "Service role key required for this action." };
+
+  const fullName = String(formData.get("full_name") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  const level = String(formData.get("level") ?? "admin");
+
+  if (fullName.length < 2) return { ok: false, error: "Enter the person's full name." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Enter a valid email." };
+  if (password.length < 6) return { ok: false, error: "Password must be at least 6 characters." };
+  if (level !== "admin" && level !== "superadmin") {
+    return { ok: false, error: "Choose Admin or SuperAdmin." };
+  }
+  const isSuper = level === "superadmin";
+
+  const svc = createServiceClient();
+  const { data: created, error: createErr } = await svc.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+    user_metadata: { full_name: fullName },
+  });
+  if (createErr || !created.user) {
+    const msg = /already registered|exists/i.test(createErr?.message ?? "")
+      ? "An account with this email already exists. Grant them a role from the table below instead."
+      : createErr?.message ?? "Could not create the account.";
+    return { ok: false, error: msg };
+  }
+
+  const { error: profErr } = await svc.from("profiles").insert({
+    id: created.user.id,
+    full_name: fullName,
+    email,
+    role: "executive",
+    status: "approved",
+    consent: true,
+    is_admin: true,
+    is_super_admin: isSuper,
+    code_verified: true,
+  });
+  if (profErr) {
+    await svc.auth.admin.deleteUser(created.user.id).catch(() => {});
+    return { ok: false, error: "Could not save the profile. Please try again." };
+  }
+
+  revalidatePath("/admin/users");
+  revalidatePath("/admin/members");
+  return { ok: true, message: `${isSuper ? "SuperAdmin" : "Admin"} account created for ${email}.` };
+}
+
 export async function deleteMember(id: string): Promise<ActionResult> {
   try {
     await requireSuperAdmin();

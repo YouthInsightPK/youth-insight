@@ -25,7 +25,6 @@ const ROLES: { value: MembershipRole; desc: string; approval: boolean }[] = [
 
 export function SignupForm() {
   const [role, setRole] = useState<MembershipRole>("volunteer");
-  const [adminMode, setAdminMode] = useState(false);
   const [regState, registerAction, registering] = useActionState<
     RegisterResult | null,
     FormData
@@ -42,29 +41,16 @@ export function SignupForm() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-700">
-        {adminMode ? "Administrator setup" : "Create your account"}
-      </h1>
+      <h1 className="text-2xl font-bold text-brand-700">Create your account</h1>
       <p className="mt-1.5 text-sm text-muted">
-        {adminMode ? (
-          <>
-            Create your administrator account with just your name, email and
-            password. This only works for approved administrator emails.
-          </>
-        ) : (
-          <>
-            New applicants choose <strong>Volunteer</strong> or{" "}
-            <strong>Member</strong>. Existing Associates, Provisional and
-            Executive Members may also register - your wing head approves those.
-          </>
-        )}
+        New applicants choose <strong>Volunteer</strong> or{" "}
+        <strong>Member</strong>. Existing Associates, Provisional and Executive
+        Members may also register - your wing head approves those.
       </p>
 
       <form action={registerAction} className="mt-6 space-y-5">
-        {/* Role (hidden during admin setup) */}
-        <input type="hidden" name="role" value={adminMode ? "volunteer" : role} />
-        {adminMode && <input type="hidden" name="admin_setup" value="1" />}
-        {!adminMode && (
+        {/* Role */}
+        <input type="hidden" name="role" value={role} />
         <div>
           <span className="label">I want to sign up as</span>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -92,13 +78,12 @@ export function SignupForm() {
             ))}
           </div>
         </div>
-        )}
 
         {/* Account essentials */}
         <Fieldset title="Account">
           <Grid>
             <Field label="Full name" name="full_name" required placeholder="e.g. Ali Hassan" />
-            <Field label="WhatsApp number" name="whatsapp" required={!adminMode} placeholder="+92 3XX XXXXXXX" />
+            <Field label="WhatsApp number" name="whatsapp" required placeholder="+92 3XX XXXXXXX" />
           </Grid>
           <Grid>
             <Field label="Email" name="email" type="email" required placeholder="you@example.com" />
@@ -106,10 +91,8 @@ export function SignupForm() {
           </Grid>
         </Fieldset>
 
-        {!adminMode && (
-          <>
-            {/* Membership details - required for applicants */}
-            <Fieldset title="About you">
+        {/* Membership details - required for applicants */}
+        <Fieldset title="About you">
               <Grid>
                 <Select label="Gender" name="gender" required options={["Male", "Female"]} />
                 <Select label="City" name="city" required options={["Islamabad", "Rawalpindi"]} />
@@ -149,8 +132,6 @@ export function SignupForm() {
                 I consent to be contacted by Youth Insight about my application and activities.
               </span>
             </label>
-          </>
-        )}
 
         {regState && !regState.ok && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -159,32 +140,8 @@ export function SignupForm() {
         )}
 
         <button type="submit" disabled={registering} className="btn-accent w-full text-base">
-          {registering
-            ? "Creating your account…"
-            : adminMode
-              ? "Create admin account"
-              : "Create account"}
+          {registering ? "Creating your account…" : "Create account"}
         </button>
-
-        <div className="text-center text-sm text-muted">
-          {adminMode ? (
-            <button
-              type="button"
-              onClick={() => setAdminMode(false)}
-              className="font-semibold text-brand-600 underline"
-            >
-              ← Back to the regular sign-up form
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setAdminMode(true)}
-              className="text-xs text-muted underline hover:text-brand-600"
-            >
-              Setting up the site as an administrator?
-            </button>
-          )}
-        </div>
 
         <p className="text-center text-sm text-muted">
           Already a member?{" "}

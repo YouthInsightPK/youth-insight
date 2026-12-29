@@ -27,6 +27,24 @@ function superAdminEmails(): string[] {
     .filter(Boolean);
 }
 
+// True once at least one SuperAdmin profile exists. Used to lock the one-time
+// bootstrap so the /admin-setup page self-disables after first use.
+async function superAdminExists(): Promise<boolean> {
+  if (!hasServiceRole()) return false;
+  const svc = createServiceClient();
+  const { count } = await svc
+    .from("profiles")
+    .select("id", { count: "exact", head: true })
+    .eq("is_super_admin", true);
+  return (count ?? 0) > 0;
+}
+
+export async function bootstrapAvailable(): Promise<boolean> {
+  if (!isSupabaseConfigured() || !hasServiceRole()) return false;
+  if (superAdminEmails().length === 0) return false;
+  return !(await superAdminExists());
+}
+
 const roleEnum = z.enum([
   "volunteer",
   "member",
@@ -95,15 +113,23 @@ export async function registerUser(
   const adminSetup = raw.admin_setup === "1";
   const emailLower = String(raw.email ?? "").trim().toLowerCase();
 
-  // Administrator setup uses the short form. It is restricted to allow-listed
-  // SuperAdmin emails so nobody can use it to skip the required applicant
-  // fields (or to self-register as an admin).
-  if (adminSetup && !superAdminEmails().includes(emailLower)) {
-    return {
-      ok: false,
-      error:
-        "Administrator setup is only for approved administrator emails. Please use the regular sign-up form.",
-    };
+  // Administrator setup is the one-time bootstrap for the very first SuperAdmin.
+  // It is restricted to allow-listed emails AND only works until a SuperAdmin
+  // exists - after that, further admins are created from inside the portal.
+  if (adminSetup) {
+    if (!superAdminEmails().includes(emailLower)) {
+      return {
+        ok: false,
+        error: "This email is not an approved administrator email.",
+      };
+    }
+    if (await superAdminExists()) {
+      return {
+        ok: false,
+        error:
+          "Setup is already complete. Ask a SuperAdmin to create your account from the admin portal.",
+      };
+    }
   }
 
   const parsed = (adminSetup ? adminSchema : applicantSchema).safeParse(raw);

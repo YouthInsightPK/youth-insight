@@ -3,6 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { getAuth } from "@/lib/auth";
 import { listMembers } from "@/lib/admin/data";
 import { UserRoleControls } from "@/components/admin/UserRoleControls";
+import { CreateStaffForm } from "@/components/admin/CreateStaffForm";
 import { initials } from "@/lib/utils";
 
 export default async function UsersPage() {
@@ -21,6 +22,8 @@ export default async function UsersPage() {
         Grant or revoke Admin and SuperAdmin access. SuperAdmins can manage everything,
         including roles; Admins manage content and members.
       </p>
+
+      <CreateStaffForm />
 
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
