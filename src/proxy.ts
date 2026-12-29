@@ -32,7 +32,10 @@ export default async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const needsAuth = path.startsWith("/portal") || path.startsWith("/admin");
+  // Match the admin app (/admin, /admin/...) but NOT /admin-setup, which is a
+  // public one-time bootstrap page.
+  const isAdminPath = path === "/admin" || path.startsWith("/admin/");
+  const needsAuth = path.startsWith("/portal") || isAdminPath;
 
   if (needsAuth && !user) {
     const url = request.nextUrl.clone();
@@ -42,7 +45,7 @@ export default async function proxy(request: NextRequest) {
   }
 
   // Admin area: must be staff.
-  if (path.startsWith("/admin") && user) {
+  if (isAdminPath && user) {
     const { data: profile } = await supabase
       .from("profiles")
       .select("is_admin, is_super_admin")
