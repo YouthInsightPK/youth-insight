@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+  Youth Insight brand design system
+  - Primary: teal (headings, nav, buttons)
+  - Accent: orange (rules, highlights, CTAs)
+  - Supporting brand spectrum from the star/people logo
+*/
+
+@theme {
+  --color-brand-50: #e7f4f6;
+  --color-brand-100: #c3e4e9;
+  --color-brand-200: #8ecdd6;
+  --color-brand-300: #57b1be;
+  --color-brand-400: #2f95a4;
+  --color-brand-500: #1a7a8c; /* primary teal */
+  --color-brand-600: #156576;
+  --color-brand-700: #124f5e;
+  --color-brand-800: #103f4b;
+  --color-brand-900: #0d333d;
+
+  --color-accent-50: #fff4ea;
+  --color-accent-100: #ffe3c7;
+  --color-accent-200: #ffc896;
+  --color-accent-300: #ffa85f;
+  --color-accent-400: #fb8c3a;
+  --color-accent-500: #ef7a1f; /* accent orange */
+  --color-accent-600: #d2640f;
+  --color-accent-700: #a94e0e;
+  --color-accent-800: #853f12;
+  --color-accent-900: #6d3512;
+
+  --color-ink: #16323a;
+  --color-muted: #5b6b70;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(16 63 75 / 0.06), 0 8px 24px rgb(16 63 75 / 0.06);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #16323a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable component classes */
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wider text-accent-500;
+  }
+
+  .section-title {
+    @apply text-brand-600 font-bold tracking-tight;
+  }
+
+  .accent-rule {
+    @apply mt-3 h-1 w-20 rounded-full bg-accent-500;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 bg-brand-500 text-white hover:bg-brand-600;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 bg-accent-500 text-white hover:bg-accent-600;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 border border-brand-500 text-brand-600 hover:bg-brand-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 text-brand-600 hover:bg-brand-50;
+  }
+
+  .card {
+    @apply rounded-2xl border border-brand-100 bg-white shadow-[var(--shadow-card)];
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-brand-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-200;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .prose-content {
+    @apply leading-relaxed text-[15px] text-slate-700;
+  }
+}

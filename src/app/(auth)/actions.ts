@@ -1,0 +1,210 @@
+"use server";
+
+import { z } from "zod";
+import { createServiceClient } from "@/lib/supabase/service";
+import { createClient } from "@/lib/supabase/server";
+import { hasServiceRole, isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  APPROVAL_ROLES,
+  type ApplicationStatus,
+  type MembershipRole,
+} from "@/lib/types";
+
+// ---------------------------------------------------------------------------
+
+function genCode(): string {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let out = "";
+  for (let i = 0; i < 6; i++)
+    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+  return `YI-${out}`;
+}
+
+function superAdminEmails(): string[] {
+  return (process.env.SUPERADMIN_EMAILS ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+const roleEnum = z.enum([
+  "volunteer",
+  "member",
+  "associate",
+  "provisional",
+  "executive",
+]);
+
+const registerSchema = z.object({
+  role: roleEnum,
+  full_name: z.string().min(2, "Enter your full name").max(120),
+  email: z.string().email("Enter a valid email"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  whatsapp: z.string().min(6, "Enter your WhatsApp number").max(30),
+  gender: z.string().min(1, "Select your gender"),
+  city: z.string().min(1, "Select your city"),
+  university: z.string().min(2, "Enter your university or college"),
+  degree_program: z.string().min(1, "Enter your degree program and semester"),
+  semester: z.string().optional().default(""),
+  resident_type: z.string().min(1, "Select hostelite or day scholar"),
+  area_of_interest: z.string().min(1, "Choose an area of interest"),
+  motivation: z.string().min(5, "Tell us why you want to join"),
+  consent: z.literal("on", { message: "Consent is required to proceed" }),
+  // optional
+  skills: z.string().optional().default(""),
+  prev_experience: z.string().optional().default(""),
+  hours_available: z.string().optional().default(""),
+  how_heard: z.string().optional().default(""),
+});
+
+export type RegisterResult =
+  | { ok: true; code: string; email: string; role: MembershipRole; needsApproval: boolean }
+  | { ok: false; error: string };
+
+export async function registerUser(
+  _prev: RegisterResult | null,
+  formData: FormData,
+): Promise<RegisterResult> {
+  const raw = Object.fromEntries(formData.entries());
+  const parsed = registerSchema.safeParse(raw);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+  }
+  const d = parsed.data;
+
+  if (!isSupabaseConfigured() || !hasServiceRole()) {
+    return {
+      ok: false,
+      error:
+        "Sign-up is not available yet — connect Supabase (and the service-role key) to enable accounts. See SETUP.md.",
+    };
+  }
+
+  const svc = createServiceClient();
+  const email = d.email.toLowerCase();
+  const isSuper = superAdminEmails().includes(email);
+  const needsApproval = APPROVAL_ROLES.includes(d.role);
+
+  // 1) Create the auth user (auto-confirmed so they can log in right away).
+  const { data: created, error: createErr } = await svc.auth.admin.createUser({
+    email,
+    password: d.password,
+    email_confirm: true,
+    user_metadata: { full_name: d.full_name },
+  });
+  if (createErr || !created.user) {
+    const msg = /already registered|exists/i.test(createErr?.message ?? "")
+      ? "An account with this email already exists. Please log in instead."
+      : createErr?.message ?? "Could not create your account.";
+    return { ok: false, error: msg };
+  }
+  const userId = created.user.id;
+
+  // 2) Insert the profile.
+  const code = genCode();
+  const status: ApplicationStatus = isSuper
+    ? "approved"
+    : needsApproval
+      ? "pending"
+      : "pending"; // self-serve becomes approved after code verification
+
+  const { error: profErr } = await svc.from("profiles").insert({
+    id: userId,
+    full_name: d.full_name,
+    email,
+    whatsapp: d.whatsapp,
+    gender: d.gender,
+    city: d.city,
+    university: d.university,
+    degree_program: d.degree_program,
+    semester: d.semester,
+    resident_type: d.resident_type,
+    area_of_interest: d.area_of_interest,
+    motivation: d.motivation,
+    consent: true,
+    skills: d.skills,
+    prev_experience: d.prev_experience,
+    hours_available: d.hours_available,
+    how_heard: d.how_heard,
+    role: d.role,
+    status,
+    is_admin: isSuper,
+    is_super_admin: isSuper,
+    code_verified: isSuper,
+  });
+  if (profErr) {
+    // roll back the auth user so the email can be retried
+    await svc.auth.admin.deleteUser(userId).catch(() => {});
+    return { ok: false, error: "Could not save your profile. Please try again." };
+  }
+
+  // 3) Create the registration code.
+  await svc.from("registration_codes").insert({
+    code,
+    email,
+    user_id: userId,
+    used: isSuper,
+  });
+
+  return { ok: true, code, email, role: d.role, needsApproval };
+}
+
+// ---------------------------------------------------------------------------
+
+const verifySchema = z.object({
+  email: z.string().email(),
+  code: z.string().min(3),
+});
+
+export type VerifyResult =
+  | { ok: true; status: ApplicationStatus; needsApproval: boolean }
+  | { ok: false; error: string };
+
+export async function verifyCode(
+  _prev: VerifyResult | null,
+  formData: FormData,
+): Promise<VerifyResult> {
+  const parsed = verifySchema.safeParse(Object.fromEntries(formData.entries()));
+  if (!parsed.success) return { ok: false, error: "Enter the code you received." };
+  const email = parsed.data.email.toLowerCase();
+  const code = parsed.data.code.trim().toUpperCase();
+
+  if (!hasServiceRole()) return { ok: false, error: "Service unavailable." };
+  const svc = createServiceClient();
+
+  const { data: rec } = await svc
+    .from("registration_codes")
+    .select("*")
+    .eq("email", email)
+    .eq("code", code)
+    .maybeSingle();
+
+  if (!rec) return { ok: false, error: "That code doesn't match. Please check and try again." };
+
+  const { data: profile } = await svc
+    .from("profiles")
+    .select("role, status")
+    .eq("id", rec.user_id)
+    .maybeSingle();
+
+  const needsApproval = profile
+    ? APPROVAL_ROLES.includes(profile.role as MembershipRole)
+    : false;
+  const newStatus: ApplicationStatus = needsApproval ? "pending" : "approved";
+
+  await svc.from("registration_codes").update({ used: true }).eq("id", rec.id);
+  await svc
+    .from("profiles")
+    .update({ code_verified: true, status: newStatus })
+    .eq("id", rec.user_id);
+
+  return { ok: true, status: newStatus, needsApproval };
+}
+
+// ---------------------------------------------------------------------------
+
+export async function signOut() {
+  if (!isSupabaseConfigured()) return;
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+}

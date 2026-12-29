@@ -1,0 +1,268 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarDays,
+  HandHeart,
+  Flag,
+  Compass,
+  Quote,
+} from "lucide-react";
+import {
+  getArticles,
+  getEvents,
+  getFigures,
+  getHome,
+} from "@/lib/content";
+import { SectionHeading, Stat } from "@/components/ui";
+import { formatDate } from "@/lib/utils";
+
+export default async function HomePage() {
+  const [home, figures, events, articles] = await Promise.all([
+    getHome(),
+    getFigures(),
+    getEvents(),
+    getArticles(),
+  ]);
+
+  const upcoming = events.filter((e) => e.type === "upcoming").slice(0, 4);
+  const latest = articles.slice(0, 3);
+
+  const domains = [
+    {
+      icon: HandHeart,
+      title: "Volunteerism",
+      body: "Serve your campus and community through drives, camps and study circles.",
+    },
+    {
+      icon: Flag,
+      title: "Patriotism",
+      body: "Work for a better Pakistan, rooted in empathy, innovation and excellence.",
+    },
+    {
+      icon: Compass,
+      title: "Leadership",
+      body: "Grow from Volunteer to Executive Member on a path of character and skill.",
+    },
+  ];
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-accent-50">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent-200/40 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl"
+        />
+        <div className="container-px relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+          <div>
+            <p className="section-eyebrow">{home.hero_subtitle}</p>
+            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-brand-700 sm:text-5xl">
+              {home.hero_title}
+            </h1>
+            <div className="accent-rule" />
+            <p className="prose-content mt-6 max-w-xl text-lg">{home.hero_body}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={home.primary_cta_href} className="btn-accent text-base">
+                {home.primary_cta_label}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href={home.secondary_cta_href} className="btn-outline text-base">
+                {home.secondary_cta_label}
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative mx-auto flex max-w-md items-center justify-center">
+            <div className="absolute inset-0 rounded-full bg-white/60 blur-2xl" />
+            <Image
+              src="/brand/logo-icon.png"
+              alt="Youth Insight"
+              width={420}
+              height={420}
+              priority
+              className="relative w-full max-w-sm object-contain drop-shadow-xl"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Three domains */}
+      <section className="container-px py-16">
+        <div className="grid gap-6 md:grid-cols-3">
+          {domains.map((d) => (
+            <div key={d.title} className="card p-6">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
+                <d.icon className="h-6 w-6" />
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-ink">{d.title}</h3>
+              <p className="prose-content mt-2 text-sm">{d.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Our figures */}
+      <section className="bg-brand-50/60 py-16">
+        <div className="container-px">
+          <SectionHeading
+            eyebrow="Our Figures"
+            title="A growing movement of students"
+            center
+          />
+          <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {figures.map((f) => (
+              <Stat key={f.id} value={f.value} label={f.label} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* President message */}
+      <section className="container-px py-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <SectionHeading eyebrow="Leadership" title="Message from the President" />
+            <div className="mt-6 card flex items-center gap-4 p-5">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-500 text-xl font-bold text-white">
+                {home.president_name
+                  .split(" ")
+                  .map((p) => p[0])
+                  .slice(0, 2)
+                  .join("")}
+              </div>
+              <div>
+                <p className="font-semibold text-ink">{home.president_name}</p>
+                <p className="text-sm text-muted">{home.president_title}</p>
+              </div>
+            </div>
+          </div>
+          <div className="relative">
+            <Quote className="absolute -left-3 -top-6 -z-10 h-12 w-12 text-accent-200/70" />
+            <div className="relative z-10 space-y-4">
+              {home.president_message.map((para, i) => (
+                <p key={i} className="prose-content text-base">
+                  {para}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Coming up */}
+      {upcoming.length > 0 && (
+        <section className="bg-brand-900 py-16 text-white">
+          <div className="container-px">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="section-eyebrow">Coming up</p>
+                <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+                  Upcoming events
+                </h2>
+                <div className="accent-rule" />
+              </div>
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-accent-300 hover:text-accent-200"
+              >
+                See all events <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {upcoming.map((e) => (
+                <div
+                  key={e.id}
+                  className="rounded-2xl border border-brand-700 bg-brand-800 p-5"
+                >
+                  <CalendarDays className="h-6 w-6 text-accent-300" />
+                  <h3 className="mt-3 font-semibold">{e.title}</h3>
+                  {e.description && (
+                    <p className="mt-1.5 text-sm text-brand-100">{e.description}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Latest news */}
+      {latest.length > 0 && (
+        <section className="container-px py-16">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <SectionHeading eyebrow="News & Articles" title="From our community" />
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700"
+            >
+              Read all articles <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {latest.map((a) => (
+              <Link
+                key={a.id}
+                href={`/news/${a.slug}`}
+                className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <div className="flex h-40 items-center justify-center bg-gradient-to-br from-brand-500 to-brand-700 p-6">
+                  <Image
+                    src="/brand/logo-icon.png"
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="h-16 w-16 object-contain opacity-90"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-xs font-medium text-accent-600">
+                    {formatDate(a.published_date)} · {a.author}
+                  </p>
+                  <h3 className="mt-2 font-bold text-ink group-hover:text-brand-600">
+                    {a.title}
+                  </h3>
+                  <p className="prose-content mt-2 line-clamp-3 text-sm">
+                    {a.excerpt}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Join CTA */}
+      <section className="container-px pb-20">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-brand-500 px-8 py-14 text-center text-white sm:px-16">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-accent-400/30 blur-2xl"
+          />
+          <h2 className="relative text-2xl font-bold sm:text-3xl">
+            Ready to grow as a leader?
+          </h2>
+          <p className="relative mx-auto mt-3 max-w-xl text-brand-50">
+            Join a supportive community of students building knowledge, character
+            and skills — and shaping Pakistan&apos;s future together.
+          </p>
+          <div className="relative mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/join" className="btn-accent text-base">
+              Join Youth Insight <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/about"
+              className="btn text-base border border-white/60 text-white hover:bg-white/10"
+            >
+              Learn more about us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
