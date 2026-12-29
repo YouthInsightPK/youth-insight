@@ -35,29 +35,45 @@ const roleEnum = z.enum([
   "executive",
 ]);
 
-const registerSchema = z.object({
+// Fields present on every sign-up.
+const baseFields = {
   role: roleEnum,
-  // Required for every account.
   full_name: z.string().min(2, "Enter your full name").max(120),
   email: z.string().email("Enter a valid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
+  semester: z.string().optional().default(""),
+  skills: z.string().optional().default(""),
+  prev_experience: z.string().optional().default(""),
+  hours_available: z.string().optional().default(""),
+  how_heard: z.string().optional().default(""),
+};
+
+// Regular applicants: the full application is required.
+const applicantSchema = z.object({
+  ...baseFields,
   consent: z.literal("on", { message: "Consent is required to proceed" }),
-  // Membership details - optional so administrators (and quick sign-ups)
-  // aren't forced to fill a full application. Applicants are encouraged to
-  // complete them; the wing head can follow up on anything missing.
+  whatsapp: z.string().min(6, "Enter your WhatsApp number").max(30),
+  gender: z.string().min(1, "Select your gender"),
+  city: z.string().min(1, "Select your city"),
+  university: z.string().min(2, "Enter your university or college"),
+  degree_program: z.string().min(1, "Enter your degree program and semester"),
+  resident_type: z.string().min(1, "Select hostelite or day scholar"),
+  area_of_interest: z.string().min(1, "Choose an area of interest"),
+  motivation: z.string().min(5, "Tell us why you want to join"),
+});
+
+// Administrator setup (allow-listed emails only): just the essentials.
+const adminSchema = z.object({
+  ...baseFields,
+  consent: z.string().optional().default("off"),
   whatsapp: z.string().max(30).optional().default(""),
   gender: z.string().optional().default(""),
   city: z.string().optional().default(""),
   university: z.string().optional().default(""),
   degree_program: z.string().optional().default(""),
-  semester: z.string().optional().default(""),
   resident_type: z.string().optional().default(""),
   area_of_interest: z.string().optional().default(""),
   motivation: z.string().optional().default(""),
-  skills: z.string().optional().default(""),
-  prev_experience: z.string().optional().default(""),
-  hours_available: z.string().optional().default(""),
-  how_heard: z.string().optional().default(""),
 });
 
 export type RegisterResult =
@@ -76,7 +92,21 @@ export async function registerUser(
   formData: FormData,
 ): Promise<RegisterResult> {
   const raw = Object.fromEntries(formData.entries());
-  const parsed = registerSchema.safeParse(raw);
+  const adminSetup = raw.admin_setup === "1";
+  const emailLower = String(raw.email ?? "").trim().toLowerCase();
+
+  // Administrator setup uses the short form. It is restricted to allow-listed
+  // SuperAdmin emails so nobody can use it to skip the required applicant
+  // fields (or to self-register as an admin).
+  if (adminSetup && !superAdminEmails().includes(emailLower)) {
+    return {
+      ok: false,
+      error:
+        "Administrator setup is only for approved administrator emails. Please use the regular sign-up form.",
+    };
+  }
+
+  const parsed = (adminSetup ? adminSchema : applicantSchema).safeParse(raw);
   if (!parsed.success) {
     return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
   }

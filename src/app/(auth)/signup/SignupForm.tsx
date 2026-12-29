@@ -25,6 +25,7 @@ const ROLES: { value: MembershipRole; desc: string; approval: boolean }[] = [
 
 export function SignupForm() {
   const [role, setRole] = useState<MembershipRole>("volunteer");
+  const [adminMode, setAdminMode] = useState(false);
   const [regState, registerAction, registering] = useActionState<
     RegisterResult | null,
     FormData
@@ -41,19 +42,31 @@ export function SignupForm() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-700">Create your account</h1>
+      <h1 className="text-2xl font-bold text-brand-700">
+        {adminMode ? "Administrator setup" : "Create your account"}
+      </h1>
       <p className="mt-1.5 text-sm text-muted">
-        New applicants choose <strong>Volunteer</strong> or <strong>Member</strong>.
-        Existing Associates, Provisional and Executive Members may also register -
-        your wing head approves those. Only name, email and password are required;
-        the rest is optional.
+        {adminMode ? (
+          <>
+            Create your administrator account with just your name, email and
+            password. This only works for approved administrator emails.
+          </>
+        ) : (
+          <>
+            New applicants choose <strong>Volunteer</strong> or{" "}
+            <strong>Member</strong>. Existing Associates, Provisional and
+            Executive Members may also register - your wing head approves those.
+          </>
+        )}
       </p>
 
       <form action={registerAction} className="mt-6 space-y-5">
-        {/* Role */}
+        {/* Role (hidden during admin setup) */}
+        <input type="hidden" name="role" value={adminMode ? "volunteer" : role} />
+        {adminMode && <input type="hidden" name="admin_setup" value="1" />}
+        {!adminMode && (
         <div>
           <span className="label">I want to sign up as</span>
-          <input type="hidden" name="role" value={role} />
           <div className="grid gap-2 sm:grid-cols-2">
             {ROLES.map((r) => (
               <button
@@ -79,12 +92,13 @@ export function SignupForm() {
             ))}
           </div>
         </div>
+        )}
 
-        {/* Account essentials - the only required fields */}
+        {/* Account essentials */}
         <Fieldset title="Account">
           <Grid>
             <Field label="Full name" name="full_name" required placeholder="e.g. Ali Hassan" />
-            <Field label="WhatsApp number" name="whatsapp" placeholder="+92 3XX XXXXXXX" />
+            <Field label="WhatsApp number" name="whatsapp" required={!adminMode} placeholder="+92 3XX XXXXXXX" />
           </Grid>
           <Grid>
             <Field label="Email" name="email" type="email" required placeholder="you@example.com" />
@@ -92,43 +106,51 @@ export function SignupForm() {
           </Grid>
         </Fieldset>
 
-        {/* Membership details - optional (encouraged for applicants) */}
-        <Fieldset title="About you" subtitle="Applicants: please complete these so we can place you. Optional - you can skip them.">
-          <Grid>
-            <Select label="Gender" name="gender" options={["Male", "Female"]} />
-            <Select label="City" name="city" options={["Islamabad", "Rawalpindi"]} />
-          </Grid>
-          <Grid>
-            <Field label="University / college" name="university" placeholder="e.g. NUST" />
-            <Field label="Degree program & semester" name="degree_program" placeholder="e.g. BS CS, 4th" />
-          </Grid>
-          <Grid>
-            <Select label="Resident type" name="resident_type" options={[["hostelite","Hostelite"],["day_scholar","Day scholar"]]} />
-            <Select label="Area of interest" name="area_of_interest" options={[...AREA_OF_INTEREST_OPTIONS]} />
-          </Grid>
-          <div>
-            <label htmlFor="motivation" className="label">
-              Why do you want to join?
-            </label>
-            <textarea id="motivation" name="motivation" rows={3} className="input resize-y" placeholder="A few lines about your motivation…" />
-          </div>
-          <Grid>
-            <Field label="Skills" name="skills" placeholder="design, video editing, writing…" />
-            <Field label="Hours available / week" name="hours_available" placeholder="e.g. 4-6" />
-          </Grid>
-          <Grid>
-            <Field label="Previous volunteering experience" name="prev_experience" placeholder="Optional" />
-            <Field label="How did you hear about YI?" name="how_heard" placeholder="Friend, Instagram…" />
-          </Grid>
-        </Fieldset>
+        {!adminMode && (
+          <>
+            {/* Membership details - required for applicants */}
+            <Fieldset title="About you">
+              <Grid>
+                <Select label="Gender" name="gender" required options={["Male", "Female"]} />
+                <Select label="City" name="city" required options={["Islamabad", "Rawalpindi"]} />
+              </Grid>
+              <Grid>
+                <Field label="University / college" name="university" required placeholder="e.g. NUST" />
+                <Field label="Degree program & semester" name="degree_program" required placeholder="e.g. BS CS, 4th" />
+              </Grid>
+              <Grid>
+                <Select label="Resident type" name="resident_type" required options={[["hostelite","Hostelite"],["day_scholar","Day scholar"]]} />
+                <Select label="Area of interest" name="area_of_interest" required options={[...AREA_OF_INTEREST_OPTIONS]} />
+              </Grid>
+              <div>
+                <label htmlFor="motivation" className="label">
+                  Why do you want to join? <span className="text-accent-500">*</span>
+                </label>
+                <textarea id="motivation" name="motivation" required rows={3} className="input resize-y" placeholder="A few lines about your motivation…" />
+              </div>
+            </Fieldset>
 
-        {/* Consent */}
-        <label className="flex items-start gap-3 rounded-xl bg-brand-50/60 p-4">
-          <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 accent-[var(--color-brand-500)]" />
-          <span className="text-sm text-ink">
-            I consent to be contacted by Youth Insight about my application and activities.
-          </span>
-        </label>
+            {/* Optional extras */}
+            <Fieldset title="Optional" subtitle="Helps us place you better - you can skip these.">
+              <Grid>
+                <Field label="Skills" name="skills" placeholder="design, video editing, writing…" />
+                <Field label="Hours available / week" name="hours_available" placeholder="e.g. 4-6" />
+              </Grid>
+              <Grid>
+                <Field label="Previous volunteering experience" name="prev_experience" placeholder="Optional" />
+                <Field label="How did you hear about YI?" name="how_heard" placeholder="Friend, Instagram…" />
+              </Grid>
+            </Fieldset>
+
+            {/* Consent */}
+            <label className="flex items-start gap-3 rounded-xl bg-brand-50/60 p-4">
+              <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 accent-[var(--color-brand-500)]" />
+              <span className="text-sm text-ink">
+                I consent to be contacted by Youth Insight about my application and activities.
+              </span>
+            </label>
+          </>
+        )}
 
         {regState && !regState.ok && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -137,8 +159,32 @@ export function SignupForm() {
         )}
 
         <button type="submit" disabled={registering} className="btn-accent w-full text-base">
-          {registering ? "Creating your account…" : "Create account"}
+          {registering
+            ? "Creating your account…"
+            : adminMode
+              ? "Create admin account"
+              : "Create account"}
         </button>
+
+        <div className="text-center text-sm text-muted">
+          {adminMode ? (
+            <button
+              type="button"
+              onClick={() => setAdminMode(false)}
+              className="font-semibold text-brand-600 underline"
+            >
+              ← Back to the regular sign-up form
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAdminMode(true)}
+              className="text-xs text-muted underline hover:text-brand-600"
+            >
+              Setting up the site as an administrator?
+            </button>
+          )}
+        </div>
 
         <p className="text-center text-sm text-muted">
           Already a member?{" "}

@@ -87,9 +87,6 @@ export function LoginForm() {
               </button>
             ))}
           </div>
-          <p className="mt-1.5 text-xs text-muted">
-            Admins &amp; SuperAdmins are routed to the admin portal automatically.
-          </p>
         </div>
 
         <div>
