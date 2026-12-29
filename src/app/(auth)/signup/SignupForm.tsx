@@ -30,8 +30,12 @@ export function SignupForm() {
     FormData
   >(registerUser, null);
 
-  // When registration succeeds we move to the code step.
+  // When registration succeeds we move to the code step - unless the account
+  // is already active (SuperAdmin), in which case go straight to success.
   if (regState?.ok) {
+    if (regState.autoActive) {
+      return <SuccessStep status="approved" needsApproval={false} />;
+    }
     return <CodeStep email={regState.email} code={regState.code} />;
   }
 
@@ -41,7 +45,8 @@ export function SignupForm() {
       <p className="mt-1.5 text-sm text-muted">
         New applicants choose <strong>Volunteer</strong> or <strong>Member</strong>.
         Existing Associates, Provisional and Executive Members may also register -
-        your wing head approves those.
+        your wing head approves those. Only name, email and password are required;
+        the rest is optional.
       </p>
 
       <form action={registerAction} className="mt-6 space-y-5">
@@ -75,38 +80,38 @@ export function SignupForm() {
           </div>
         </div>
 
-        {/* Required fields */}
-        <Fieldset title="Your details">
+        {/* Account essentials - the only required fields */}
+        <Fieldset title="Account">
           <Grid>
             <Field label="Full name" name="full_name" required placeholder="e.g. Ali Hassan" />
-            <Field label="WhatsApp number" name="whatsapp" required placeholder="+92 3XX XXXXXXX" />
+            <Field label="WhatsApp number" name="whatsapp" placeholder="+92 3XX XXXXXXX" />
           </Grid>
           <Grid>
             <Field label="Email" name="email" type="email" required placeholder="you@example.com" />
             <Field label="Password" name="password" type="password" required placeholder="At least 6 characters" />
           </Grid>
+        </Fieldset>
+
+        {/* Membership details - optional (encouraged for applicants) */}
+        <Fieldset title="About you" subtitle="Applicants: please complete these so we can place you. Optional - you can skip them.">
           <Grid>
-            <Select label="Gender" name="gender" required options={["Male", "Female"]} />
-            <Select label="City" name="city" required options={["Islamabad", "Rawalpindi"]} />
+            <Select label="Gender" name="gender" options={["Male", "Female"]} />
+            <Select label="City" name="city" options={["Islamabad", "Rawalpindi"]} />
           </Grid>
           <Grid>
-            <Field label="University / college" name="university" required placeholder="e.g. NUST" />
-            <Field label="Degree program & semester" name="degree_program" required placeholder="e.g. BS CS, 4th" />
+            <Field label="University / college" name="university" placeholder="e.g. NUST" />
+            <Field label="Degree program & semester" name="degree_program" placeholder="e.g. BS CS, 4th" />
           </Grid>
           <Grid>
-            <Select label="Resident type" name="resident_type" required options={[["hostelite","Hostelite"],["day_scholar","Day scholar"]]} />
-            <Select label="Area of interest" name="area_of_interest" required options={[...AREA_OF_INTEREST_OPTIONS]} />
+            <Select label="Resident type" name="resident_type" options={[["hostelite","Hostelite"],["day_scholar","Day scholar"]]} />
+            <Select label="Area of interest" name="area_of_interest" options={[...AREA_OF_INTEREST_OPTIONS]} />
           </Grid>
           <div>
             <label htmlFor="motivation" className="label">
-              Why do you want to join? <span className="text-accent-500">*</span>
+              Why do you want to join?
             </label>
-            <textarea id="motivation" name="motivation" required rows={3} className="input resize-y" placeholder="A few lines about your motivation…" />
+            <textarea id="motivation" name="motivation" rows={3} className="input resize-y" placeholder="A few lines about your motivation…" />
           </div>
-        </Fieldset>
-
-        {/* Optional fields */}
-        <Fieldset title="Optional" subtitle="Helps us place you better - you can skip these.">
           <Grid>
             <Field label="Skills" name="skills" placeholder="design, video editing, writing…" />
             <Field label="Hours available / week" name="hours_available" placeholder="e.g. 4-6" />

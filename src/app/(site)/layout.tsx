@@ -3,6 +3,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getContact, getSettings } from "@/lib/content";
 import { getAuth } from "@/lib/auth";
 
+// Always render public pages from live data so Admin/SuperAdmin edits
+// appear immediately (no stale build-time snapshot).
+export const dynamic = "force-dynamic";
+
 export default async function SiteLayout({
   children,
 }: {

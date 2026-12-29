@@ -37,20 +37,23 @@ const roleEnum = z.enum([
 
 const registerSchema = z.object({
   role: roleEnum,
+  // Required for every account.
   full_name: z.string().min(2, "Enter your full name").max(120),
   email: z.string().email("Enter a valid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
-  whatsapp: z.string().min(6, "Enter your WhatsApp number").max(30),
-  gender: z.string().min(1, "Select your gender"),
-  city: z.string().min(1, "Select your city"),
-  university: z.string().min(2, "Enter your university or college"),
-  degree_program: z.string().min(1, "Enter your degree program and semester"),
-  semester: z.string().optional().default(""),
-  resident_type: z.string().min(1, "Select hostelite or day scholar"),
-  area_of_interest: z.string().min(1, "Choose an area of interest"),
-  motivation: z.string().min(5, "Tell us why you want to join"),
   consent: z.literal("on", { message: "Consent is required to proceed" }),
-  // optional
+  // Membership details - optional so administrators (and quick sign-ups)
+  // aren't forced to fill a full application. Applicants are encouraged to
+  // complete them; the wing head can follow up on anything missing.
+  whatsapp: z.string().max(30).optional().default(""),
+  gender: z.string().optional().default(""),
+  city: z.string().optional().default(""),
+  university: z.string().optional().default(""),
+  degree_program: z.string().optional().default(""),
+  semester: z.string().optional().default(""),
+  resident_type: z.string().optional().default(""),
+  area_of_interest: z.string().optional().default(""),
+  motivation: z.string().optional().default(""),
   skills: z.string().optional().default(""),
   prev_experience: z.string().optional().default(""),
   hours_available: z.string().optional().default(""),
@@ -58,7 +61,14 @@ const registerSchema = z.object({
 });
 
 export type RegisterResult =
-  | { ok: true; code: string; email: string; role: MembershipRole; needsApproval: boolean }
+  | {
+      ok: true;
+      code: string;
+      email: string;
+      role: MembershipRole;
+      needsApproval: boolean;
+      autoActive: boolean; // true for SuperAdmins: account is active immediately
+    }
   | { ok: false; error: string };
 
 export async function registerUser(
@@ -146,7 +156,7 @@ export async function registerUser(
     used: isSuper,
   });
 
-  return { ok: true, code, email, role: d.role, needsApproval };
+  return { ok: true, code, email, role: d.role, needsApproval, autoActive: isSuper };
 }
 
 // ---------------------------------------------------------------------------
