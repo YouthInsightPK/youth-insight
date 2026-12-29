@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { InstagramIcon, FacebookIcon, LinkedinIcon } from "./SocialIcons";
 import { Logo } from "./Logo";
+import { MaczacCredit } from "./MaczacCredit";
 import type { ContactContent, SiteSettings } from "@/lib/types";
 
 export function SiteFooter({
@@ -127,11 +128,14 @@ export function SiteFooter({
       </div>
 
       <div className="border-t border-brand-800">
-        <div className="container-px flex flex-col items-center justify-between gap-2 py-5 text-xs text-brand-200 sm:flex-row">
+        <div className="container-px flex flex-col items-center justify-between gap-3 py-5 text-xs text-brand-200 sm:flex-row">
           <p>
             © {year} {settings.org_name}. All rights reserved.
           </p>
-          <p>{settings.tagline}</p>
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+            <p>{settings.tagline}</p>
+            <MaczacCredit />
+          </div>
         </div>
       </div>
     </footer>
