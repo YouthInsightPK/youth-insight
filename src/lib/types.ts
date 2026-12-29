@@ -211,9 +211,11 @@ export const MEMBERSHIP_ROLE_LABELS: Record<MembershipRole, string> = {
 };
 
 // Roles that may self-register immediately via code.
-export const SELF_SERVE_ROLES: MembershipRole[] = ["volunteer", "member"];
-// Roles that require wing-head approval before they can log in.
+export const SELF_SERVE_ROLES: MembershipRole[] = [];
+// Every applicant role requires admin/wing-head approval before they can log in.
 export const APPROVAL_ROLES: MembershipRole[] = [
+  "volunteer",
+  "member",
   "associate",
   "provisional",
   "executive",

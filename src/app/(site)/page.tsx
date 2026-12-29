@@ -66,7 +66,7 @@ export default async function HomePage() {
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/92 via-white/82 to-brand-50/85"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/80 via-white/58 to-brand-50/55"
             />
           </>
         )}
@@ -115,7 +115,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex aspect-square w-full max-w-[260px] items-center justify-center sm:max-w-md">
+          <div className="relative mx-auto flex aspect-square w-full max-w-[300px] items-center justify-center sm:max-w-lg">
             <div
               aria-hidden
               className="animate-spin-slow absolute inset-8 rounded-full border border-dashed border-brand-300/40"
@@ -126,7 +126,7 @@ export default async function HomePage() {
               width={420}
               height={420}
               priority
-              className="animate-spin-slow relative w-full max-w-xs object-contain drop-shadow-xl"
+              className="animate-spin-slow relative w-full max-w-sm object-contain drop-shadow-xl"
             />
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock, Copy, ShieldCheck } from "lucide-react";
 import {
@@ -15,16 +15,20 @@ import {
   type MembershipRole,
 } from "@/lib/types";
 
-const ROLES: { value: MembershipRole; desc: string; approval: boolean }[] = [
-  { value: "volunteer", desc: "Start here - get involved in activities and study circles.", approval: false },
-  { value: "member", desc: "An active, committed participant of Youth Insight.", approval: false },
-  { value: "associate", desc: "Existing Associate - requires wing-head approval.", approval: true },
-  { value: "provisional", desc: "Existing Provisional Member - requires approval.", approval: true },
-  { value: "executive", desc: "Existing Executive Member - requires approval.", approval: true },
+const ROLES: { value: MembershipRole; desc: string }[] = [
+  { value: "volunteer", desc: "Start here - get involved in activities and study circles." },
+  { value: "member", desc: "An active, committed participant of Youth Insight." },
+  { value: "associate", desc: "Existing Associate member." },
+  { value: "provisional", desc: "Existing Provisional Member." },
+  { value: "executive", desc: "Existing Executive Member." },
 ];
+
+const STEP_LABELS = ["Role", "Account", "About you", "Finish"];
 
 export function SignupForm() {
   const [role, setRole] = useState<MembershipRole>("volunteer");
+  const [step, setStep] = useState(1);
+  const formRef = useRef<HTMLFormElement>(null);
   const [regState, registerAction, registering] = useActionState<
     RegisterResult | null,
     FormData
@@ -39,19 +43,69 @@ export function SignupForm() {
     return <CodeStep email={regState.email} code={regState.code} />;
   }
 
+  // Validate only the fields of the step being left, so hidden steps never
+  // block "Next" and we never try to focus a hidden invalid control.
+  const validateStep = (n: number) => {
+    const container = formRef.current?.querySelector(`[data-step="${n}"]`);
+    if (!container) return true;
+    const fields = container.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >("input, select, textarea");
+    for (const f of fields) {
+      if (!f.checkValidity()) {
+        f.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  };
+  const goNext = () => {
+    if (validateStep(step)) setStep((s) => Math.min(4, s + 1));
+  };
+  const goBack = () => setStep((s) => Math.max(1, s - 1));
+
+  // On final submit, if anything (possibly on an earlier step) is invalid,
+  // jump to that step and show the message instead of a silent native error.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const form = formRef.current;
+    if (form && !form.checkValidity()) {
+      e.preventDefault();
+      const invalid = form.querySelector<HTMLElement>(":invalid");
+      const stepEl = invalid?.closest("[data-step]");
+      if (stepEl) setStep(Number(stepEl.getAttribute("data-step")));
+      requestAnimationFrame(() =>
+        (invalid as HTMLInputElement | null)?.reportValidity?.(),
+      );
+    }
+  };
+
   return (
     <div>
       <h1 className="text-2xl font-bold text-brand-700">Create your account</h1>
       <p className="mt-1.5 text-sm text-muted">
-        New applicants choose <strong>Volunteer</strong> or{" "}
-        <strong>Member</strong>. Existing Associates, Provisional and Executive
-        Members may also register - your wing head approves those.
+        A few quick steps. Every application is reviewed by our team before your
+        account is activated.
       </p>
 
-      <form action={registerAction} className="mt-6 space-y-5">
-        {/* Role */}
+      {/* Progress */}
+      <div className="mt-5">
+        <div className="flex items-center justify-between text-xs font-medium text-muted">
+          <span>Step {step} of 4</span>
+          <span className="font-semibold text-brand-600">{STEP_LABELS[step - 1]}</span>
+        </div>
+        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-brand-100">
+          <div
+            className="h-full rounded-full bg-accent-500 transition-all duration-300"
+            style={{ width: `${(step / 4) * 100}%` }}
+          />
+        </div>
+      </div>
+
+      <form ref={formRef} action={registerAction} onSubmit={handleSubmit} className="mt-6 space-y-5">
         <input type="hidden" name="role" value={role} />
-        <div>
+
+        {/* Step 1: Role */}
+        <div data-step={1} hidden={step !== 1} className="space-y-3">
           <span className="label">I want to sign up as</span>
           <div className="grid gap-2 sm:grid-cols-2">
             {ROLES.map((r) => (
@@ -65,13 +119,8 @@ export function SignupForm() {
                     : "border-brand-200 hover:border-brand-300"
                 }`}
               >
-                <span className="flex items-center justify-between">
-                  <span className="font-semibold text-ink">
-                    {MEMBERSHIP_ROLE_LABELS[r.value]}
-                  </span>
-                  {r.approval && (
-                    <span className="badge bg-amber-50 text-amber-700">Approval</span>
-                  )}
+                <span className="font-semibold text-ink">
+                  {MEMBERSHIP_ROLE_LABELS[r.value]}
                 </span>
                 <span className="mt-1 block text-xs text-muted">{r.desc}</span>
               </button>
@@ -79,8 +128,8 @@ export function SignupForm() {
           </div>
         </div>
 
-        {/* Account essentials */}
-        <Fieldset title="Account">
+        {/* Step 2: Account */}
+        <div data-step={2} hidden={step !== 2} className="space-y-4">
           <Grid>
             <Field label="Full name" name="full_name" required placeholder="e.g. Ali Hassan" />
             <Field label="WhatsApp number" name="whatsapp" required placeholder="+92 3XX XXXXXXX" />
@@ -89,49 +138,50 @@ export function SignupForm() {
             <Field label="Email" name="email" type="email" required placeholder="you@example.com" />
             <Field label="Password" name="password" type="password" required placeholder="At least 6 characters" />
           </Grid>
-        </Fieldset>
+        </div>
 
-        {/* Membership details - required for applicants */}
-        <Fieldset title="About you">
-              <Grid>
-                <Select label="Gender" name="gender" required options={["Male", "Female"]} />
-                <Select label="City" name="city" required options={["Islamabad", "Rawalpindi"]} />
-              </Grid>
-              <Grid>
-                <Field label="University / college" name="university" required placeholder="e.g. NUST" />
-                <Field label="Degree program & semester" name="degree_program" required placeholder="e.g. BS CS, 4th" />
-              </Grid>
-              <Grid>
-                <Select label="Resident type" name="resident_type" required options={[["hostelite","Hostelite"],["day_scholar","Day scholar"]]} />
-                <Select label="Area of interest" name="area_of_interest" required options={[...AREA_OF_INTEREST_OPTIONS]} />
-              </Grid>
-              <div>
-                <label htmlFor="motivation" className="label">
-                  Why do you want to join? <span className="text-accent-500">*</span>
-                </label>
-                <textarea id="motivation" name="motivation" required rows={3} className="input resize-y" placeholder="A few lines about your motivation…" />
-              </div>
-            </Fieldset>
-
-            {/* Optional extras */}
-            <Fieldset title="Optional" subtitle="Helps us place you better - you can skip these.">
-              <Grid>
-                <Field label="Skills" name="skills" placeholder="design, video editing, writing…" />
-                <Field label="Hours available / week" name="hours_available" placeholder="e.g. 4-6" />
-              </Grid>
-              <Grid>
-                <Field label="Previous volunteering experience" name="prev_experience" placeholder="Optional" />
-                <Field label="How did you hear about YI?" name="how_heard" placeholder="Friend, Instagram…" />
-              </Grid>
-            </Fieldset>
-
-            {/* Consent */}
-            <label className="flex items-start gap-3 rounded-xl bg-brand-50/60 p-4">
-              <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 accent-[var(--color-brand-500)]" />
-              <span className="text-sm text-ink">
-                I consent to be contacted by Youth Insight about my application and activities.
-              </span>
+        {/* Step 3: About you */}
+        <div data-step={3} hidden={step !== 3} className="space-y-4">
+          <Grid>
+            <Select label="Gender" name="gender" required options={["Male", "Female"]} />
+            <Select label="City" name="city" required options={["Islamabad", "Rawalpindi"]} />
+          </Grid>
+          <Grid>
+            <Field label="University / college" name="university" required placeholder="e.g. NUST" />
+            <Field label="Degree program & semester" name="degree_program" required placeholder="e.g. BS CS, 4th" />
+          </Grid>
+          <Grid>
+            <Select label="Resident type" name="resident_type" required options={[["hostelite", "Hostelite"], ["day_scholar", "Day scholar"]]} />
+            <Select label="Area of interest" name="area_of_interest" required options={[...AREA_OF_INTEREST_OPTIONS]} />
+          </Grid>
+          <div>
+            <label htmlFor="motivation" className="label">
+              Why do you want to join? <span className="text-accent-500">*</span>
             </label>
+            <textarea id="motivation" name="motivation" required rows={3} className="input resize-y" placeholder="A few lines about your motivation…" />
+          </div>
+        </div>
+
+        {/* Step 4: Finish */}
+        <div data-step={4} hidden={step !== 4} className="space-y-4">
+          <p className="text-xs text-muted">
+            Optional - helps us place you better. You can skip these.
+          </p>
+          <Grid>
+            <Field label="Skills" name="skills" placeholder="design, video editing, writing…" />
+            <Field label="Hours available / week" name="hours_available" placeholder="e.g. 4-6" />
+          </Grid>
+          <Grid>
+            <Field label="Previous volunteering experience" name="prev_experience" placeholder="Optional" />
+            <Field label="How did you hear about YI?" name="how_heard" placeholder="Friend, Instagram…" />
+          </Grid>
+          <label className="flex items-start gap-3 rounded-xl bg-brand-50/60 p-4">
+            <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 accent-[var(--color-brand-500)]" />
+            <span className="text-sm text-ink">
+              I consent to be contacted by Youth Insight about my application and activities.
+            </span>
+          </label>
+        </div>
 
         {regState && !regState.ok && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -139,9 +189,23 @@ export function SignupForm() {
           </p>
         )}
 
-        <button type="submit" disabled={registering} className="btn-accent w-full text-base">
-          {registering ? "Creating your account…" : "Create account"}
-        </button>
+        {/* Navigation */}
+        <div className="flex gap-3">
+          {step > 1 && (
+            <button type="button" onClick={goBack} className="btn-outline flex-1 justify-center">
+              Back
+            </button>
+          )}
+          {step < 4 ? (
+            <button type="button" onClick={goNext} className="btn-accent flex-1 justify-center">
+              Next
+            </button>
+          ) : (
+            <button type="submit" disabled={registering} className="btn-accent flex-1 justify-center">
+              {registering ? "Creating…" : "Create account"}
+            </button>
+          )}
+        </div>
 
         <p className="text-center text-sm text-muted">
           Already a member?{" "}
@@ -252,9 +316,9 @@ function SuccessStep({
           </>
         ) : (
           <>
-            Thank you! Your registration is complete. As an existing member, your
-            account must be approved by your wing head before you can log in. You&apos;ll
-            be able to access your portal once approved.
+            Thank you! Your application has been received. Our team will review it
+            and activate your account. You&apos;ll be able to log in and access your
+            portal once it is approved.
           </>
         )}
       </p>
@@ -271,26 +335,6 @@ function SuccessStep({
 }
 
 // ---- Small field helpers ---------------------------------------------------
-
-function Fieldset({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <fieldset className="space-y-4">
-      <legend className="text-sm font-bold uppercase tracking-wider text-brand-600">
-        {title}
-      </legend>
-      {subtitle && <p className="-mt-2 text-xs text-muted">{subtitle}</p>}
-      {children}
-    </fieldset>
-  );
-}
 
 function Grid({ children }: { children: React.ReactNode }) {
   return <div className="grid gap-4 sm:grid-cols-2">{children}</div>;
