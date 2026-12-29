@@ -1,5 +1,6 @@
 import { KeyRound } from "lucide-react";
 import { listCodes } from "@/lib/admin/data";
+import { TableFilters } from "@/components/admin/TableFilters";
 import { EmptyState } from "@/components/ui";
 import { formatDate } from "@/lib/utils";
 
@@ -34,21 +35,40 @@ export default async function CodesPage() {
       {codes.length === 0 ? (
         <EmptyState title="No codes yet" description="Codes are generated automatically when someone signs up." />
       ) : (
-        <div className="card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-brand-100 bg-brand-50/60 text-left">
-                  <th className="px-4 py-3 font-semibold">Code</th>
-                  <th className="px-4 py-3 font-semibold">Email</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold">Issued</th>
-                </tr>
-              </thead>
-              <tbody>
-                {codes.map((c) => (
-                  <tr key={c.id} className="border-b border-brand-50 last:border-0">
-                    <td className="px-4 py-3">
+        <TableFilters
+          searchPlaceholder="Search code or email…"
+          filters={[
+            {
+              key: "status",
+              label: "Statuses",
+              options: [
+                { value: "confirmed", label: "Confirmed" },
+                { value: "pending", label: "Pending" },
+              ],
+            },
+          ]}
+        >
+          <div className="card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-left">
+                    <th className="px-4 py-3 font-semibold">Code</th>
+                    <th className="px-4 py-3 font-semibold">Email</th>
+                    <th className="px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3 font-semibold">Issued</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {codes.map((c) => (
+                    <tr
+                      key={c.id}
+                      className="border-b border-brand-50 last:border-0"
+                      data-row
+                      data-search={`${c.code} ${c.email ?? ""}`}
+                      data-status={c.used ? "confirmed" : "pending"}
+                    >
+                      <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-brand-700">
                         <KeyRound className="h-3.5 w-3.5 text-brand-400" />
                         {c.code}
@@ -63,12 +83,13 @@ export default async function CodesPage() {
                       )}
                     </td>
                     <td className="px-4 py-3 text-ink/70">{formatDate(c.created_at)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </TableFilters>
       )}
     </div>
   );

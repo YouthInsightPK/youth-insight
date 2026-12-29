@@ -6,6 +6,7 @@ import { listRows } from "@/lib/admin/data";
 import { deleteRow } from "@/app/admin/actions";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { Icon } from "@/components/admin/Icon";
+import { TableFilters, type TableFilterDef } from "@/components/admin/TableFilters";
 import { EmptyState } from "@/components/ui";
 import { formatDate } from "@/lib/utils";
 
@@ -20,6 +21,41 @@ export default async function CollectionListPage({
 
   const rows = await listRows(collection);
   const columns = config.fields.filter((f) => f.listColumn);
+
+  // Build client-side filters: a Yes/No toggle for each boolean column and a
+  // dropdown for each select column that has options.
+  const filterCols = columns.filter(
+    (c) => c.type === "boolean" || (c.type === "select" && (c.options?.length ?? 0) > 0),
+  );
+  const filters: TableFilterDef[] = filterCols.map((c) => ({
+    key: c.name,
+    label: c.label,
+    options:
+      c.type === "boolean"
+        ? [
+            { value: "yes", label: "Yes" },
+            { value: "no", label: "No" },
+          ]
+        : (c.options ?? []),
+  }));
+
+  function rowFilterData(row: Record<string, unknown>) {
+    const d: Record<string, string> = {};
+    for (const c of filterCols) {
+      const v = row[c.name];
+      d[`data-${c.name}`] =
+        c.type === "boolean" ? (v ? "yes" : "no") : v == null ? "" : String(v);
+    }
+    return d;
+  }
+  function rowSearch(row: Record<string, unknown>) {
+    return columns
+      .map((c) => {
+        const v = row[c.name];
+        return v == null ? "" : String(v);
+      })
+      .join(" ");
+  }
 
   function renderCell(row: Record<string, unknown>, fieldName: string, type: string) {
     const v = row[fieldName];
@@ -56,23 +92,33 @@ export default async function CollectionListPage({
           description={`Click “Add ${config.singular}” to create the first one.`}
         />
       ) : (
-        <div className="card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-brand-100 bg-brand-50/60 text-left">
-                  {columns.map((c) => (
-                    <th key={c.name} className="px-4 py-3 font-semibold text-ink">
-                      {c.label}
-                    </th>
-                  ))}
-                  <th className="px-4 py-3 text-right font-semibold text-ink">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={String(row.id)} className="border-b border-brand-50 last:border-0 hover:bg-brand-50/30">
+        <TableFilters
+          searchPlaceholder={`Search ${config.label.toLowerCase()}…`}
+          filters={filters}
+        >
+          <div className="card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-brand-100 bg-brand-50/60 text-left">
                     {columns.map((c) => (
+                      <th key={c.name} className="px-4 py-3 font-semibold text-ink">
+                        {c.label}
+                      </th>
+                    ))}
+                    <th className="px-4 py-3 text-right font-semibold text-ink">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr
+                      key={String(row.id)}
+                      className="border-b border-brand-50 last:border-0 hover:bg-brand-50/30"
+                      data-row
+                      data-search={rowSearch(row)}
+                      {...rowFilterData(row)}
+                    >
+                      {columns.map((c) => (
                       <td key={c.name} className="px-4 py-3 text-ink/90">
                         {renderCell(row, c.name, c.type)}
                       </td>
@@ -92,12 +138,13 @@ export default async function CollectionListPage({
                         />
                       </div>
                     </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </TableFilters>
       )}
     </div>
   );

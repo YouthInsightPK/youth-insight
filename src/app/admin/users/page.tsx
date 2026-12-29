@@ -4,6 +4,7 @@ import { getAuth } from "@/lib/auth";
 import { listMembers } from "@/lib/admin/data";
 import { UserRoleControls } from "@/components/admin/UserRoleControls";
 import { CreateStaffForm } from "@/components/admin/CreateStaffForm";
+import { TableFilters } from "@/components/admin/TableFilters";
 import { initials } from "@/lib/utils";
 
 export default async function UsersPage() {
@@ -25,22 +26,42 @@ export default async function UsersPage() {
 
       <CreateStaffForm />
 
-      <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-brand-100 bg-brand-50/60 text-left">
-                <th className="px-4 py-3 font-semibold">User</th>
-                <th className="px-4 py-3 font-semibold">Current access</th>
-                <th className="px-4 py-3 text-right font-semibold">Set roles</th>
-              </tr>
-            </thead>
-            <tbody>
-              {members.map((m) => {
-                const isSelf = m.id === auth.userId;
-                return (
-                  <tr key={m.id} className="border-b border-brand-50 last:border-0">
-                    <td className="px-4 py-3">
+      <TableFilters
+        searchPlaceholder="Search name or email…"
+        filters={[
+          {
+            key: "access",
+            label: "Access",
+            options: [
+              { value: "superadmin", label: "SuperAdmin" },
+              { value: "admin", label: "Admin" },
+              { value: "member", label: "Member" },
+            ],
+          },
+        ]}
+      >
+        <div className="card overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-brand-100 bg-brand-50/60 text-left">
+                  <th className="px-4 py-3 font-semibold">User</th>
+                  <th className="px-4 py-3 font-semibold">Current access</th>
+                  <th className="px-4 py-3 text-right font-semibold">Set roles</th>
+                </tr>
+              </thead>
+              <tbody>
+                {members.map((m) => {
+                  const isSelf = m.id === auth.userId;
+                  return (
+                    <tr
+                      key={m.id}
+                      className="border-b border-brand-50 last:border-0"
+                      data-row
+                      data-search={`${m.full_name ?? ""} ${m.email}`}
+                      data-access={m.is_super_admin ? "superadmin" : m.is_admin ? "admin" : "member"}
+                    >
+                      <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
                           {initials(m.full_name)}
@@ -75,11 +96,12 @@ export default async function UsersPage() {
                     </td>
                   </tr>
                 );
-              })}
-            </tbody>
-          </table>
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      </TableFilters>
       <p className="text-xs text-muted">
         You can&apos;t change your own roles here (to avoid locking yourself out).
       </p>
