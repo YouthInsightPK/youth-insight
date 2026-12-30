@@ -16,6 +16,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHeader
+        image="/brand/photos/orientation.webp"
         eyebrow="About Us"
         title="Building young social leaders since 2012"
         description={about.who_we_are}

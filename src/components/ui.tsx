@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export function SectionHeading({
@@ -36,11 +37,48 @@ export function PageHeader({
   eyebrow,
   title,
   description,
+  image,
 }: {
   eyebrow?: string;
   title: string;
   description?: ReactNode;
+  /** Optional background photo; renders a dark band with white text. */
+  image?: string;
 }) {
+  if (image) {
+    return (
+      <section className="relative isolate overflow-hidden border-b border-brand-800">
+        <Image
+          src={image}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-br from-brand-950/90 via-brand-900/82 to-brand-900/70"
+        />
+        <div className="container-px relative py-16 sm:py-24">
+          {eyebrow && (
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-300">
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+            {title}
+          </h1>
+          <div className="mt-4 h-1 w-16 rounded-full bg-accent-400" />
+          {description && (
+            <p className="mt-5 max-w-2xl text-base text-brand-50 sm:text-lg">
+              {description}
+            </p>
+          )}
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="relative overflow-hidden border-b border-brand-100 bg-gradient-to-br from-brand-50 via-white to-accent-50">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-dots opacity-60" />

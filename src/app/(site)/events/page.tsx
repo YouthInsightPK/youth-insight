@@ -18,6 +18,7 @@ export default async function EventsPage() {
   return (
     <>
       <PageHeader
+        image="/brand/photos/seminar.webp"
         eyebrow="Events & Gallery"
         title="What's happening at Youth Insight"
         description="From Ramadan drives to talent expos - here's what's coming up and what we've recently held."

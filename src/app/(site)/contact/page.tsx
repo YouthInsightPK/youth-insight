@@ -51,6 +51,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader
+        image="/brand/photos/office.webp"
         eyebrow="FAQs & Contact"
         title="Get in touch"
         description="Questions about joining, chapters or events? Reach out - we'd love to hear from you."

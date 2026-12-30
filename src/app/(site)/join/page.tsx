@@ -15,6 +15,7 @@ export default async function JoinPage() {
   return (
     <>
       <PageHeader
+        image="/brand/photos/expo-booth.webp"
         eyebrow="Join Us"
         title={join.intro}
         description="Start as a volunteer, grow through our study circles, and progress on a path that balances spiritual development with modern skills."

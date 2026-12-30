@@ -15,6 +15,7 @@ export default async function ChaptersPage() {
   return (
     <>
       <PageHeader
+        image="/brand/photos/campus-festival.webp"
         eyebrow="Chapters"
         title="Active across the twin cities"
         description={`Youth Insight runs ${active.length}+ university chapters, each led by a student President who sets the chapter's own hierarchy.`}

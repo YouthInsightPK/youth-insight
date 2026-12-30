@@ -78,7 +78,7 @@ export const seedChaptersCta: SiteContentMap["chapters_cta"] = {
   heading: "Start a new chapter",
   body: "No Youth Insight presence at your university? You can start a chapter. Contact the central leadership for guidance on the approval process.",
   contact_phone: "0321-9542650",
-  contact_email: "youthinsightrp@gmail.com",
+  contact_email: "info@youthinsightpk.org",
 };
 
 export const seedJoin: SiteContentMap["join"] = {
@@ -103,7 +103,7 @@ export const seedFaqIntro: SiteContentMap["faq_intro"] = {
 
 export const seedContact: SiteContentMap["contact"] = {
   phones: ["+92 336 1152950", "+92 317 6759269", "+92 321 9542650"],
-  email: "youthinsightrp@gmail.com",
+  email: "info@youthinsightpk.org",
   instagram: "youthinsightpk",
   facebook: "youthinsightpk",
   linkedin: "youthinsightpk",

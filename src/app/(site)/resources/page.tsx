@@ -27,7 +27,12 @@ export default async function ResourcesPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Resources" title="Everything in one place" description={intro.intro} />
+      <PageHeader
+        image="/brand/photos/book-fair.webp"
+        eyebrow="Resources"
+        title="Everything in one place"
+        description={intro.intro}
+      />
 
       <section className="container-px py-12 sm:py-16">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

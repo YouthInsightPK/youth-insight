@@ -12,7 +12,7 @@ import "server-only";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY ?? "";
 const EMAIL_FROM =
-  process.env.EMAIL_FROM ?? "Youth Insight <onboarding@resend.dev>";
+  process.env.EMAIL_FROM ?? "Youth Insight <info@youthinsightpk.org>";
 
 export function isEmailConfigured(): boolean {
   return Boolean(RESEND_API_KEY);

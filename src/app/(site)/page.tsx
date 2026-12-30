@@ -201,7 +201,18 @@ export default async function HomePage() {
 
       {/* Coming up */}
       {upcoming.length > 0 && (
-        <section className="bg-brand-900 py-12 sm:py-16 text-white">
+        <section className="relative isolate overflow-hidden bg-brand-900 py-12 sm:py-16 text-white">
+          <Image
+            src="/brand/photos/events-night.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-20 object-cover"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-br from-brand-950/92 via-brand-900/88 to-brand-900/82"
+          />
           <div className="container-px">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -286,7 +297,18 @@ export default async function HomePage() {
 
       {/* Join CTA */}
       <section className="container-px pb-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-brand-500 px-8 py-14 text-center text-white sm:px-16">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-brand-500 px-8 py-14 text-center text-white sm:px-16">
+          <Image
+            src="/brand/photos/gear-up-to-lead.webp"
+            alt=""
+            fill
+            sizes="(max-width: 1152px) 100vw, 1152px"
+            className="-z-20 object-cover"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-700/92 via-brand-600/88 to-brand-500/82"
+          />
           <div
             aria-hidden
             className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-accent-400/30 blur-2xl"
