@@ -1,10 +1,26 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/** "Developed by MACZAC" credit, MACZAC being the development partner. */
-export function MaczacCredit({ className }: { className?: string }) {
+/**
+ * "Developed by MACZAC" credit, MACZAC being the development partner.
+ * tone="dark" for dark backgrounds (public footer), tone="light" for light
+ * backgrounds (member/admin portals).
+ */
+export function MaczacCredit({
+  className,
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
   return (
-    <p className={cn("inline-flex items-center gap-2 text-xs text-brand-200", className)}>
+    <p
+      className={cn(
+        "inline-flex items-center gap-2 text-xs",
+        tone === "dark" ? "text-brand-200" : "text-ink/50",
+        className,
+      )}
+    >
       Developed by
       <a
         href="https://maczac.com"

@@ -5,6 +5,7 @@ import { getAuth, isStaff } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { Logo } from "@/components/Logo";
 import { LogoutButton } from "@/components/LogoutButton";
+import { MaczacCredit } from "@/components/MaczacCredit";
 
 export default async function PortalLayout({
   children,
@@ -53,6 +54,12 @@ export default async function PortalLayout({
         </aside>
         <main className="min-w-0 flex-1">{children}</main>
       </div>
+
+      <footer className="mt-auto border-t border-brand-100 bg-white">
+        <div className="container-px flex justify-center py-4">
+          <MaczacCredit />
+        </div>
+      </footer>
     </div>
   );
 }

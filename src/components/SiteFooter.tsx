@@ -134,7 +134,7 @@ export function SiteFooter({
           </p>
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
             <p>{settings.tagline}</p>
-            <MaczacCredit />
+            <MaczacCredit tone="dark" />
           </div>
         </div>
       </div>
