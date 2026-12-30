@@ -53,23 +53,20 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-accent-50">
-        {home.hero_image && (
-          <>
-            <Image
-              src={home.hero_image}
-              alt=""
-              aria-hidden
-              fill
-              priority
-              sizes="100vw"
-              className="pointer-events-none absolute inset-0 object-cover"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/80 via-white/58 to-brand-50/55"
-            />
-          </>
-        )}
+        {/* Full-bleed hero photo (CMS override, else the venue photo), softened by a light wash so text stays readable. */}
+        <Image
+          src={home.hero_image || "/venue/auditorium.webp"}
+          alt=""
+          aria-hidden
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none absolute inset-0 object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/80 via-white/58 to-brand-50/55"
+        />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-dots opacity-70" />
         <div
           aria-hidden
@@ -79,7 +76,7 @@ export default async function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl"
         />
-        <div className="container-px relative grid items-center gap-8 py-14 sm:gap-12 sm:py-24 lg:grid-cols-2">
+        <div className="container-px relative z-10 grid items-center gap-8 py-14 sm:gap-12 sm:py-24 lg:grid-cols-2">
           <div className="animate-rise">
             <p className="section-eyebrow">{home.hero_subtitle}</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-700 sm:text-5xl">

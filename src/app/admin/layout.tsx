@@ -9,6 +9,7 @@ import { SINGLETON_LIST } from "@/lib/admin/singletons";
 import { AdminSidebar, type NavGroup } from "@/components/admin/AdminSidebar";
 import { LogoutButton } from "@/components/LogoutButton";
 import { Logo } from "@/components/Logo";
+import { MaczacCredit } from "@/components/MaczacCredit";
 
 export default async function AdminLayout({
   children,
@@ -84,6 +85,9 @@ export default async function AdminLayout({
         <AdminSidebar groups={groups} />
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mx-auto max-w-5xl">{children}</div>
+          <div className="mx-auto mt-10 flex max-w-5xl justify-center border-t border-brand-100 pt-4">
+            <MaczacCredit />
+          </div>
         </main>
       </div>
     </div>
