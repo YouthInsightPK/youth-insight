@@ -83,6 +83,7 @@ export const getJoin = () => fetchSingleton("join");
 export const getFaqIntro = () => fetchSingleton("faq_intro");
 export const getContact = () => fetchSingleton("contact");
 export const getResourcesIntro = () => fetchSingleton("resources_intro");
+export const getBackgrounds = () => fetchSingleton("backgrounds");
 
 // ---- Collections ----
 export const getFigures = () => fetchCollection<Figure>("figures", seedFigures);

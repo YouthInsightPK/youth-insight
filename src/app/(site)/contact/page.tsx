@@ -6,7 +6,7 @@ import {
   InstagramIcon,
   LinkedinIcon,
 } from "@/components/SocialIcons";
-import { getContact, getFaqIntro, getSettings } from "@/lib/content";
+import { getBackgrounds, getContact, getFaqIntro, getSettings } from "@/lib/content";
 import { PageHeader } from "@/components/ui";
 import { ContactForm } from "./ContactForm";
 
@@ -16,10 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const [contact, faq, settings] = await Promise.all([
+  const [contact, faq, settings, bg] = await Promise.all([
     getContact(),
     getFaqIntro(),
     getSettings(),
+    getBackgrounds(),
   ]);
 
   const socials = [
@@ -51,7 +52,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader
-        image="/brand/photos/office.webp"
+        image={bg.contact}
         eyebrow="FAQs & Contact"
         title="Get in touch"
         description="Questions about joining, chapters or events? Reach out - we'd love to hear from you."

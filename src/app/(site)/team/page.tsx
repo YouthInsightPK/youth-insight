@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Award, Building2 } from "lucide-react";
-import { getAdvisors, getDepartments, getOfficeBearers } from "@/lib/content";
+import {
+  getAdvisors,
+  getBackgrounds,
+  getDepartments,
+  getOfficeBearers,
+} from "@/lib/content";
 import { PageHeader, SectionHeading } from "@/components/ui";
 import { initials } from "@/lib/utils";
 
@@ -11,16 +16,17 @@ export const metadata: Metadata = {
 };
 
 export default async function TeamPage() {
-  const [bearers, departments, advisors] = await Promise.all([
+  const [bearers, departments, advisors, bg] = await Promise.all([
     getOfficeBearers(),
     getDepartments(),
     getAdvisors(),
+    getBackgrounds(),
   ]);
 
   return (
     <>
       <PageHeader
-        image="/brand/photos/discussion.webp"
+        image={bg.team}
         eyebrow="Our Team"
         title="The people behind Youth Insight"
         description="Our society works at city level - President, General Secretary, central departments, City Cabinet and Presidents' Council - with chapters across universities."

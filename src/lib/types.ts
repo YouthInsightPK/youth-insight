@@ -176,6 +176,18 @@ export interface ResourcesIntro {
 }
 
 // Map of singleton content keys to their shapes.
+export interface BackgroundsContent {
+  home_events: string;
+  home_cta: string;
+  about: string;
+  team: string;
+  events: string;
+  resources: string;
+  join: string;
+  chapters: string;
+  contact: string;
+}
+
 export interface SiteContentMap {
   settings: SiteSettings;
   home: HomeContent;
@@ -185,6 +197,7 @@ export interface SiteContentMap {
   faq_intro: FaqIntro;
   contact: ContactContent;
   resources_intro: ResourcesIntro;
+  backgrounds: BackgroundsContent;
 }
 
 export type SiteContentKey = keyof SiteContentMap;

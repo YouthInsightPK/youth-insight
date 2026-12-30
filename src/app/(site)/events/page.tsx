@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarDays, Clock, ImageIcon } from "lucide-react";
-import { getEvents, getGallery } from "@/lib/content";
+import { getBackgrounds, getEvents, getGallery } from "@/lib/content";
 import { PageHeader, SectionHeading, EmptyState } from "@/components/ui";
 import { formatDate } from "@/lib/utils";
 
@@ -11,14 +11,18 @@ export const metadata: Metadata = {
 };
 
 export default async function EventsPage() {
-  const [events, gallery] = await Promise.all([getEvents(), getGallery()]);
+  const [events, gallery, bg] = await Promise.all([
+    getEvents(),
+    getGallery(),
+    getBackgrounds(),
+  ]);
   const upcoming = events.filter((e) => e.type === "upcoming");
   const recent = events.filter((e) => e.type === "recent");
 
   return (
     <>
       <PageHeader
-        image="/brand/photos/seminar.webp"
+        image={bg.events}
         eyebrow="Events & Gallery"
         title="What's happening at Youth Insight"
         description="From Ramadan drives to talent expos - here's what's coming up and what we've recently held."

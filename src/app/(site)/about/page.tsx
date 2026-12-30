@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, Eye, Flag, History, Target } from "lucide-react";
-import { getAbout, getFigures } from "@/lib/content";
+import { getAbout, getBackgrounds, getFigures } from "@/lib/content";
 import { PageHeader, SectionHeading, Stat } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -11,12 +11,16 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const [about, figures] = await Promise.all([getAbout(), getFigures()]);
+  const [about, figures, bg] = await Promise.all([
+    getAbout(),
+    getFigures(),
+    getBackgrounds(),
+  ]);
 
   return (
     <>
       <PageHeader
-        image="/brand/photos/orientation.webp"
+        image={bg.about}
         eyebrow="About Us"
         title="Building young social leaders since 2012"
         description={about.who_we_are}

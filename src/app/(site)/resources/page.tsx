@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Download, FileText, Library, Newspaper } from "lucide-react";
-import { getResources, getResourcesIntro } from "@/lib/content";
+import { getBackgrounds, getResources, getResourcesIntro } from "@/lib/content";
 import { PageHeader, Badge } from "@/components/ui";
 import type { ResourceCategory } from "@/lib/types";
 
@@ -20,15 +20,16 @@ const ICONS: Record<ResourceCategory, typeof FileText> = {
 };
 
 export default async function ResourcesPage() {
-  const [resources, intro] = await Promise.all([
+  const [resources, intro, bg] = await Promise.all([
     getResources(),
     getResourcesIntro(),
+    getBackgrounds(),
   ]);
 
   return (
     <>
       <PageHeader
-        image="/brand/photos/book-fair.webp"
+        image={bg.resources}
         eyebrow="Resources"
         title="Everything in one place"
         description={intro.intro}

@@ -125,6 +125,24 @@ export const SINGLETONS: Record<string, SingletonConfig> = {
     icon: "FolderOpen",
     fields: [{ name: "intro", label: "Intro", type: "textarea" }],
   },
+  backgrounds: {
+    key: "backgrounds",
+    label: "Section Backgrounds",
+    description:
+      "The background photos behind the page headers and the home-page bands. Wide/landscape photos work best; leave a field empty to fall back to a plain colour.",
+    icon: "Images",
+    fields: [
+      { name: "home_events", label: "Home - Upcoming events band", type: "image" },
+      { name: "home_cta", label: "Home - Join call-to-action band", type: "image" },
+      { name: "about", label: "About page header", type: "image" },
+      { name: "team", label: "Team page header", type: "image" },
+      { name: "events", label: "Events page header", type: "image" },
+      { name: "resources", label: "Resources page header", type: "image" },
+      { name: "join", label: "Join page header", type: "image" },
+      { name: "chapters", label: "Chapters page header", type: "image" },
+      { name: "contact", label: "Contact page header", type: "image" },
+    ],
+  },
 };
 
 export function getSingleton(key: string): SingletonConfig | null {

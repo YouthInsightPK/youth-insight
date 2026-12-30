@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GraduationCap, Mail, Phone, Plus } from "lucide-react";
-import { getChapters, getChaptersCta } from "@/lib/content";
+import { getBackgrounds, getChapters, getChaptersCta } from "@/lib/content";
 import { PageHeader, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -9,13 +9,17 @@ export const metadata: Metadata = {
 };
 
 export default async function ChaptersPage() {
-  const [chapters, cta] = await Promise.all([getChapters(), getChaptersCta()]);
+  const [chapters, cta, bg] = await Promise.all([
+    getChapters(),
+    getChaptersCta(),
+    getBackgrounds(),
+  ]);
   const active = chapters.filter((c) => c.active);
 
   return (
     <>
       <PageHeader
-        image="/brand/photos/campus-festival.webp"
+        image={bg.chapters}
         eyebrow="Chapters"
         title="Active across the twin cities"
         description={`Youth Insight runs ${active.length}+ university chapters, each led by a student President who sets the chapter's own hierarchy.`}

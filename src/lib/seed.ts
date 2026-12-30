@@ -114,6 +114,18 @@ export const seedResourcesIntro: SiteContentMap["resources_intro"] = {
     "Download our prospectus, brochures and forms, and explore our library and recommended reading.",
 };
 
+export const seedBackgrounds: SiteContentMap["backgrounds"] = {
+  home_events: "/brand/photos/events-night.webp",
+  home_cta: "/brand/photos/gear-up-to-lead.webp",
+  about: "/brand/photos/orientation.webp",
+  team: "/brand/photos/discussion.webp",
+  events: "/brand/photos/seminar.webp",
+  resources: "/brand/photos/book-fair.webp",
+  join: "/brand/photos/expo-booth.webp",
+  chapters: "/brand/photos/campus-festival.webp",
+  contact: "/brand/photos/office.webp",
+};
+
 export const seedContent: SiteContentMap = {
   settings: seedSettings,
   home: seedHome,
@@ -123,6 +135,7 @@ export const seedContent: SiteContentMap = {
   faq_intro: seedFaqIntro,
   contact: seedContact,
   resources_intro: seedResourcesIntro,
+  backgrounds: seedBackgrounds,
 };
 
 // ---- Collections -----------------------------------------------------------

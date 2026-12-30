@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import {
   getArticles,
+  getBackgrounds,
   getEvents,
   getFigures,
   getHome,
@@ -17,12 +18,18 @@ import {
 import { SectionHeading, Stat } from "@/components/ui";
 import { formatDate } from "@/lib/utils";
 
+// Tiny inline preview shown instantly while the hero photo loads, so the
+// hero never flashes blank (improves perceived load time / LCP).
+const HERO_BLUR =
+  "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoUAAsAPu1iqU2ppaQiMAgBMB2JYgCsACPtuOUUOULxEAAA/tqLos+fRVPfVUhIevizSW7RCzFnoHK0ZRFAMQex8A5BNVivFrxQkiDdCqSpxDZQtIWkG0avEzBJEgAA";
+
 export default async function HomePage() {
-  const [home, figures, events, articles] = await Promise.all([
+  const [home, figures, events, articles, bg] = await Promise.all([
     getHome(),
     getFigures(),
     getEvents(),
     getArticles(),
+    getBackgrounds(),
   ]);
 
   const upcoming = events.filter((e) => e.type === "upcoming").slice(0, 4);
@@ -60,6 +67,8 @@ export default async function HomePage() {
           aria-hidden
           fill
           priority
+          placeholder="blur"
+          blurDataURL={HERO_BLUR}
           sizes="100vw"
           className="pointer-events-none absolute inset-0 object-cover object-center"
         />
@@ -122,7 +131,7 @@ export default async function HomePage() {
               alt="Youth Insight"
               width={420}
               height={420}
-              priority
+              loading="eager"
               className="animate-spin-slow relative w-full max-w-sm object-contain drop-shadow-xl"
             />
           </div>
@@ -202,13 +211,15 @@ export default async function HomePage() {
       {/* Coming up */}
       {upcoming.length > 0 && (
         <section className="relative isolate overflow-hidden bg-brand-900 py-12 sm:py-16 text-white">
-          <Image
-            src="/brand/photos/events-night.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="-z-20 object-cover"
-          />
+          {bg.home_events && (
+            <Image
+              src={bg.home_events}
+              alt=""
+              fill
+              sizes="100vw"
+              className="-z-20 object-cover"
+            />
+          )}
           <div
             aria-hidden
             className="absolute inset-0 -z-10 bg-gradient-to-br from-brand-950/92 via-brand-900/88 to-brand-900/82"
@@ -298,13 +309,15 @@ export default async function HomePage() {
       {/* Join CTA */}
       <section className="container-px pb-20">
         <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-brand-500 px-8 py-14 text-center text-white sm:px-16">
-          <Image
-            src="/brand/photos/gear-up-to-lead.webp"
-            alt=""
-            fill
-            sizes="(max-width: 1152px) 100vw, 1152px"
-            className="-z-20 object-cover"
-          />
+          {bg.home_cta && (
+            <Image
+              src={bg.home_cta}
+              alt=""
+              fill
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              className="-z-20 object-cover"
+            />
+          )}
           <div
             aria-hidden
             className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-700/92 via-brand-600/88 to-brand-500/82"

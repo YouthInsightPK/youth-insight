@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Users } from "lucide-react";
-import { getJoin } from "@/lib/content";
+import { getBackgrounds, getJoin } from "@/lib/content";
 import { PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 };
 
 export default async function JoinPage() {
-  const join = await getJoin();
+  const [join, bg] = await Promise.all([getJoin(), getBackgrounds()]);
 
   return (
     <>
       <PageHeader
-        image="/brand/photos/expo-booth.webp"
+        image={bg.join}
         eyebrow="Join Us"
         title={join.intro}
         description="Start as a volunteer, grow through our study circles, and progress on a path that balances spiritual development with modern skills."
