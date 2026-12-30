@@ -31,6 +31,40 @@ export default async function MembersPage({
     (r) => ({ value: r, label: MEMBERSHIP_ROLE_LABELS[r] }),
   );
 
+  const exportColumns = [
+    { key: "full_name", label: "Name" },
+    { key: "email", label: "Email" },
+    { key: "whatsapp", label: "WhatsApp" },
+    { key: "role", label: "Role" },
+    { key: "access", label: "Access" },
+    { key: "status", label: "Status" },
+    { key: "code", label: "Code confirmed" },
+    { key: "university", label: "University" },
+    { key: "degree_program", label: "Degree & semester" },
+    { key: "city", label: "City" },
+    { key: "gender", label: "Gender" },
+    { key: "resident_type", label: "Resident type" },
+    { key: "area_of_interest", label: "Area of interest" },
+    { key: "joined", label: "Joined" },
+  ];
+  const exportRows = members.map((m) => ({
+    id: m.id,
+    full_name: m.full_name ?? "",
+    email: m.email,
+    whatsapp: m.whatsapp ?? "",
+    role: MEMBERSHIP_ROLE_LABELS[m.role as MembershipRole] ?? m.role,
+    access: m.is_super_admin ? "SuperAdmin" : m.is_admin ? "Admin" : "Member",
+    status: m.status,
+    code: m.code_verified,
+    university: m.university ?? "",
+    degree_program: m.degree_program ?? "",
+    city: m.city ?? "",
+    gender: m.gender ?? "",
+    resident_type: m.resident_type ?? "",
+    area_of_interest: m.area_of_interest ?? "",
+    joined: formatDate(m.created_at),
+  }));
+
   return (
     <div className="space-y-6">
       <div>
@@ -47,6 +81,11 @@ export default async function MembersPage({
         <TableFilters
           searchPlaceholder="Search name, email or university…"
           initialSelected={initialSelected}
+          exportConfig={{
+            filename: "youthinsight-members",
+            columns: exportColumns,
+            rows: exportRows,
+          }}
           filters={[
             {
               key: "status",
@@ -96,6 +135,7 @@ export default async function MembersPage({
                       key={m.id}
                       className="border-b border-brand-50 last:border-0 hover:bg-brand-50/30"
                       data-row
+                      data-id={m.id}
                       data-search={`${m.full_name ?? ""} ${m.email} ${m.university ?? ""}`}
                       data-status={m.status}
                       data-role={m.role}

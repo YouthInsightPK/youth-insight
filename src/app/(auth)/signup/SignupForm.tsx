@@ -2,7 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock, Copy, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock, Copy, Mail, ShieldCheck } from "lucide-react";
 import {
   registerUser,
   verifyCode,
@@ -40,7 +40,13 @@ export function SignupForm() {
     if (regState.autoActive) {
       return <SuccessStep status="approved" needsApproval={false} />;
     }
-    return <CodeStep email={regState.email} code={regState.code} />;
+    return (
+      <CodeStep
+        email={regState.email}
+        code={regState.code}
+        emailed={regState.emailed}
+      />
+    );
   }
 
   // Validate only the fields of the step being left, so hidden steps never
@@ -223,9 +229,11 @@ export function SignupForm() {
 function CodeStep({
   email,
   code,
+  emailed,
 }: {
   email: string;
   code: string;
+  emailed: boolean;
 }) {
   const [state, action, pending] = useActionState<VerifyResult | null, FormData>(
     verifyCode,
@@ -240,38 +248,55 @@ function CodeStep({
   return (
     <div>
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
-        <ShieldCheck className="h-6 w-6" />
+        {emailed ? <Mail className="h-6 w-6" /> : <ShieldCheck className="h-6 w-6" />}
       </div>
       <h1 className="mt-4 text-2xl font-bold text-brand-700">Confirm your registration</h1>
-      <p className="mt-1.5 text-sm text-muted">
-        Every registrant receives a code to complete registration. Enter it below.
-      </p>
+      {emailed ? (
+        <p className="mt-1.5 text-sm text-muted">
+          We&apos;ve emailed a 6-character code to{" "}
+          <strong className="text-ink">{email}</strong>. Enter it below to complete
+          your registration.
+        </p>
+      ) : (
+        <p className="mt-1.5 text-sm text-muted">
+          Every registrant receives a code to complete registration. Enter it below.
+        </p>
+      )}
 
-      <div className="mt-5 rounded-xl border border-dashed border-brand-300 bg-brand-50/60 p-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted">
-          Your registration code
-        </p>
-        <div className="mt-1 flex items-center justify-between gap-3">
-          <code className="text-xl font-bold tracking-widest text-brand-700">
-            {code}
-          </code>
-          <button
-            type="button"
-            onClick={() => {
-              navigator.clipboard?.writeText(code);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1500);
-            }}
-            className="btn-ghost px-3 py-1.5 text-xs"
-          >
-            <Copy className="h-3.5 w-3.5" /> {copied ? "Copied" : "Copy"}
-          </button>
+      {emailed ? (
+        <div className="mt-5 rounded-xl border border-brand-100 bg-brand-50/50 p-4">
+          <p className="text-sm text-ink">
+            Can&apos;t find it? Check your spam or promotions folder — it can take a
+            minute to arrive.
+          </p>
         </div>
-        <p className="mt-2 text-xs text-muted">
-          In production this code is sent to you by email / WhatsApp. It&apos;s shown
-          here so you can complete the demo flow.
-        </p>
-      </div>
+      ) : (
+        <div className="mt-5 rounded-xl border border-dashed border-brand-300 bg-brand-50/60 p-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-muted">
+            Your registration code
+          </p>
+          <div className="mt-1 flex items-center justify-between gap-3">
+            <code className="text-xl font-bold tracking-widest text-brand-700">
+              {code}
+            </code>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(code);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1500);
+              }}
+              className="btn-ghost px-3 py-1.5 text-xs"
+            >
+              <Copy className="h-3.5 w-3.5" /> {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+          <p className="mt-2 text-xs text-muted">
+            Email delivery isn&apos;t configured yet, so your code is shown here to
+            complete sign-up.
+          </p>
+        </div>
+      )}
 
       <form action={action} className="mt-5 space-y-4">
         <input type="hidden" name="email" value={email} />

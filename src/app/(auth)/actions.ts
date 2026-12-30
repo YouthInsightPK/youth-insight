@@ -4,6 +4,7 @@ import { z } from "zod";
 import { createServiceClient } from "@/lib/supabase/service";
 import { createClient } from "@/lib/supabase/server";
 import { hasServiceRole, isSupabaseConfigured } from "@/lib/supabase/config";
+import { sendRegistrationCodeEmail } from "@/lib/email";
 import {
   APPROVAL_ROLES,
   type ApplicationStatus,
@@ -100,11 +101,12 @@ const adminSchema = z.object({
 export type RegisterResult =
   | {
       ok: true;
-      code: string;
+      code: string; // empty when the code was emailed (not revealed in the browser)
       email: string;
       role: MembershipRole;
       needsApproval: boolean;
       autoActive: boolean; // true for SuperAdmins: account is active immediately
+      emailed: boolean; // true when the code was delivered by email
     }
   | { ok: false; error: string };
 
@@ -215,7 +217,24 @@ export async function registerUser(
     used: isSuper,
   });
 
-  return { ok: true, code, email, role: d.role, needsApproval, autoActive: isSuper };
+  // 4) Email the code. SuperAdmins skip the code step entirely. If email is
+  // not configured (or fails), we fall back to showing the code on screen.
+  let emailed = false;
+  if (!isSuper) {
+    const r = await sendRegistrationCodeEmail(email, code, d.full_name);
+    emailed = r.sent;
+  }
+
+  return {
+    ok: true,
+    // Don't reveal the code in the browser once it has been emailed.
+    code: emailed ? "" : code,
+    email,
+    role: d.role,
+    needsApproval,
+    autoActive: isSuper,
+    emailed,
+  };
 }
 
 // ---------------------------------------------------------------------------
