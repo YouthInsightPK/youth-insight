@@ -70,7 +70,7 @@ export function PageHeader({
 
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="card card-hover flex flex-col items-center justify-center px-6 py-10 text-center">
+    <div className="card card-hover flex h-full w-full flex-col items-center justify-center px-6 py-10 text-center">
       <span className="text-gradient font-display text-4xl font-extrabold sm:text-5xl">
         {value}
       </span>

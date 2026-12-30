@@ -157,9 +157,14 @@ export default async function HomePage() {
             title="A growing movement of students"
             center
           />
-          <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-5">
             {figures.map((f) => (
-              <Stat key={f.id} value={f.value} label={f.label} />
+              <div
+                key={f.id}
+                className="w-[calc(50%-0.625rem)] sm:w-44 lg:w-48"
+              >
+                <Stat value={f.value} label={f.label} />
+              </div>
             ))}
           </div>
         </div>
@@ -184,9 +189,9 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-          <div className="relative">
-            <Quote className="absolute -left-3 -top-6 -z-10 h-12 w-12 text-accent-200/70" />
-            <div className="relative z-10 space-y-4">
+          <div>
+            <Quote className="h-9 w-9 fill-accent-200 text-accent-400" aria-hidden />
+            <div className="mt-4 space-y-4 border-l-2 border-accent-200 pl-5">
               {home.president_message.map((para, i) => (
                 <p key={i} className="prose-content text-base">
                   {para}
