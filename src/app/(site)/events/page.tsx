@@ -33,29 +33,40 @@ export default async function EventsPage() {
         <SectionHeading eyebrow="Upcoming Events" title="Mark your calendar" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {upcoming.map((e) => (
-            <div key={e.id} className="card flex flex-col p-6">
-              {e.image_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={e.image_url}
-                  alt={e.title}
-                  className="mb-3 h-32 w-full rounded-lg object-cover"
-                />
-              ) : (
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
-                  <CalendarDays className="h-6 w-6" />
-                </div>
-              )}
-              <h3 className="mt-1 font-bold text-ink">{e.title}</h3>
-              {e.event_date && (
-                <p className="mt-1 text-xs font-medium text-accent-600">
-                  {formatDate(e.event_date)}
-                </p>
-              )}
-              {e.description && (
-                <p className="prose-content mt-2 text-sm">{e.description}</p>
-              )}
-            </div>
+            <article
+              key={e.id}
+              className="card card-hover flex flex-col overflow-hidden"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-brand-500 to-brand-600">
+                {e.image_url ? (
+                  <Image
+                    src={e.image_url}
+                    alt={e.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div
+                    aria-hidden
+                    className="flex h-full items-center justify-center bg-dots"
+                  >
+                    <CalendarDays className="h-10 w-10 text-white/85" />
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-bold text-ink">{e.title}</h3>
+                {e.event_date && (
+                  <p className="mt-1 text-xs font-medium text-accent-600">
+                    {formatDate(e.event_date)}
+                  </p>
+                )}
+                {e.description && (
+                  <p className="prose-content mt-2 text-sm">{e.description}</p>
+                )}
+              </div>
+            </article>
           ))}
         </div>
       </section>
@@ -66,26 +77,35 @@ export default async function EventsPage() {
           <SectionHeading eyebrow="Recent Events" title="Looking back" />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((e) => (
-              <div key={e.id} className="card flex items-start gap-4 p-6">
-                {e.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={e.image_url}
-                    alt={e.title}
-                    className="h-12 w-12 shrink-0 rounded-xl object-cover"
-                  />
-                ) : (
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white">
-                    <Clock className="h-6 w-6" />
-                  </div>
-                )}
-                <div>
+              <article
+                key={e.id}
+                className="card card-hover flex flex-col overflow-hidden"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-brand-600 to-brand-800">
+                  {e.image_url ? (
+                    <Image
+                      src={e.image_url}
+                      alt={e.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div
+                      aria-hidden
+                      className="flex h-full items-center justify-center bg-dots"
+                    >
+                      <Clock className="h-9 w-9 text-white/85" />
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-bold text-ink">{e.title}</h3>
                   {e.description && (
                     <p className="prose-content mt-1 text-sm">{e.description}</p>
                   )}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>

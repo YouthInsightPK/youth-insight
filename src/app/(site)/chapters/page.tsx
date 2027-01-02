@@ -38,7 +38,7 @@ export default async function ChaptersPage() {
                 <img
                   src={c.logo_url}
                   alt={c.university}
-                  className="h-12 w-12 shrink-0 rounded-xl object-contain"
+                  className="h-12 w-12 shrink-0 rounded-xl border border-brand-100 bg-white object-contain p-1"
                 />
               ) : (
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
